@@ -28,7 +28,7 @@ if not exist "node_modules\vite\bin\vite.js" (
 
 echo.
 echo Starting the dashboard...
-echo Your browser will open http://127.0.0.1:3000 - click "Dev quick login".
+echo Your browser will open http://127.0.0.1:3000 - pick a demo view (Agency, Employer or OKU Job-seeker).
 echo To stop the dashboard, close this window or press Ctrl+C.
 echo.
 
