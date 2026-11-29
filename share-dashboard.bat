@@ -96,9 +96,9 @@ echo.
 echo     (already copied - just paste it into WhatsApp / email)
 echo ============================================================================
 echo.
-echo  1. It is opening in your browser now - click "Dev quick login" to check it.
+echo  1. It is opening in your browser now - pick a demo view to check it.
 echo     The first load can take up to a minute while the app warms up.
-echo  2. Send the link to your lecturer. She clicks "Dev quick login" too.
+echo  2. Send the link to your lecturer. She picks Agency, Employer or OKU Job-seeker on the login page.
 echo  3. Keep BOTH windows open and the PC awake while she is viewing.
 echo     To stop sharing, close both windows. The link changes every run.
 echo.
