@@ -4,6 +4,7 @@ import { type MemoryDB, memoryAdapter } from "better-auth/adapters/memory";
 import { tanstackStartCookies } from "better-auth/tanstack-start";
 import { db, schema } from "@/db";
 import { hasDatabase } from "@/lib/backend";
+import { SELF_REGISTER_ROLES } from "@/lib/roles";
 
 /**
  * better-auth's in-memory adapter needs an array per model and snapshots the
@@ -45,6 +46,9 @@ const secret =
       })()
     : "dev-only-insecure-secret-change-me");
 
+/** True only while the demo accounts below are being created. */
+let seeding = false;
+
 export const auth = betterAuth({
   // Leave baseURL unset in zero-config dev: better-auth then derives the origin
   // from the request, so login works on whatever port `bun dev` lands on. Set
@@ -61,6 +65,30 @@ export const auth = betterAuth({
   session: {
     expiresIn: 60 * 60 * 24 * 7, // 7 days
   },
+  user: {
+    additionalFields: {
+      // Which dashboard view the account gets (see `@/lib/roles`).
+      role: { type: "string", required: false, defaultValue: "jobseeker" },
+    },
+  },
+  databaseHooks: {
+    user: {
+      create: {
+        // Agency accounts are issued (seeded), never self-registered: anything
+        // other than an allowed self-register role falls back to job-seeker.
+        before: async (user) => {
+          if (seeding) return { data: user };
+          const requested = (user as { role?: unknown }).role;
+          const role = (SELF_REGISTER_ROLES as readonly unknown[]).includes(
+            requested,
+          )
+            ? requested
+            : "jobseeker";
+          return { data: { ...user, role } };
+        },
+      },
+    },
+  },
   plugins: [
     // auth-plugins:anchor — insert better-auth plugins ABOVE this line (e.g.
     // magicLink(), passkey(), admin()). tanstackStartCookies() must stay LAST so
@@ -70,21 +98,47 @@ export const auth = betterAuth({
 });
 
 /**
- * Zero-config dev convenience: in memory mode there is no `db:seed`, so the
- * account behind the login page's "Dev quick login" button (dev@example.com /
- * password) would not exist. Seed it once at startup so the button works out of
- * the box. Never runs with a real database or in production.
+ * Demo accounts — one per role — so the login page's quick-login buttons work
+ * out of the box in memory mode. Runs in development, and in production only
+ * when `DEMO_LOGIN=true` (e.g. a hosted demo for the FYP panel). Never runs with
+ * a real database.
  */
-if (!hasDatabase && process.env.NODE_ENV !== "production") {
-  void auth.api
-    .signUpEmail({
-      body: {
-        email: "dev@example.com",
-        password: "password",
-        name: "Dev User",
-      },
-    })
-    .catch(() => {
-      // Already seeded (e.g. on hot reload) — ignore.
-    });
-}
+export const DEMO_ACCOUNTS = [
+  { email: "agency@demo.my", name: "Agency Officer", role: "agency" },
+  { email: "employer@demo.my", name: "Demo Employer", role: "employer" },
+  {
+    email: "jobseeker@demo.my",
+    name: "Aina (OKU job-seeker)",
+    role: "jobseeker",
+  },
+  { email: "dev@example.com", name: "Dev User", role: "agency" },
+] as const;
+export const DEMO_PASSWORD = "password";
+
+const demoLoginEnabled =
+  process.env.NODE_ENV !== "production" || process.env.DEMO_LOGIN === "true";
+
+export const demoAccountsReady: Promise<void> =
+  !hasDatabase && demoLoginEnabled
+    ? (async () => {
+        seeding = true;
+        try {
+          for (const account of DEMO_ACCOUNTS) {
+            await auth.api
+              .signUpEmail({
+                body: {
+                  email: account.email,
+                  password: DEMO_PASSWORD,
+                  name: account.name,
+                  role: account.role,
+                },
+              })
+              .catch(() => {
+                // Already seeded (e.g. on hot reload) — ignore.
+              });
+          }
+        } finally {
+          seeding = false;
+        }
+      })()
+    : Promise.resolve();

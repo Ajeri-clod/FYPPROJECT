@@ -1,4 +1,5 @@
-import { auth } from "@/lib/auth";
+import { auth, demoAccountsReady } from "@/lib/auth";
+import { type Role, toRole } from "@/lib/roles";
 
 /**
  * The server-side auth seam.
@@ -23,6 +24,7 @@ export interface AuthUser {
   email: string;
   name: string;
   image?: string | null;
+  role: Role;
 }
 
 export interface AuthSession {
@@ -40,9 +42,17 @@ export interface AuthProvider {
 export const betterAuthProvider: AuthProvider = {
   async getSession(headers) {
     const session = await auth.api.getSession({ headers });
-    return session ? { user: session.user } : null;
+    if (!session) return null;
+    const { id, email, name, image } = session.user;
+    const role = toRole((session.user as { role?: unknown }).role);
+    return { user: { id, email, name, image, role } };
   },
-  handler: (request) => auth.handler(request),
+  async handler(request) {
+    // On a cold start the demo accounts are still being created; wait so the
+    // first demo login doesn't fail with "user not found".
+    await demoAccountsReady;
+    return auth.handler(request);
+  },
 };
 
 /**

@@ -1,4 +1,5 @@
 import type { AuthProvider } from "@/lib/auth-provider";
+import { toRole } from "@/lib/roles";
 
 /**
  * Auth preset wiring — **external custom-JWT API** (e.g. the
@@ -58,7 +59,14 @@ export const externalJwtAuthProvider: AuthProvider = {
     });
     if (!res.ok) return null;
     const u = (await res.json()) as { id: string; email: string; name: string };
-    return { user: { id: String(u.id), email: u.email, name: u.name } };
+    return {
+      user: {
+        id: String(u.id),
+        email: u.email,
+        name: u.name,
+        role: toRole((u as { role?: unknown }).role),
+      },
+    };
   },
 
   async handler(request) {

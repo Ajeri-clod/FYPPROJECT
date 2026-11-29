@@ -1,9 +1,4 @@
-import {
-  BuildingsIcon,
-  MapPinIcon,
-  ShieldCheckIcon,
-  TargetIcon,
-} from "@phosphor-icons/react";
+import { ShieldCheckIcon, TargetIcon } from "@phosphor-icons/react";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
@@ -19,7 +14,6 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
-import { Progress } from "@/components/ui/progress";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import evaluation from "@/data/model-evaluation.json";
@@ -34,9 +28,10 @@ import {
   sampleCandidates,
 } from "@/features/matching/candidates";
 import { jobText } from "@/features/matching/evaluation";
+import { JobMatchCard } from "@/features/matching/JobMatchCard";
 import { candidateSkillGap } from "@/features/matching/skill-gap";
 import { rankBySimilarity } from "@/features/matching/tfidf";
-import { formatPercent, formatSalaryRange } from "@/lib/oku-format";
+import { formatPercent } from "@/lib/oku-format";
 
 const searchSchema = z.object({
   candidate: z.string().optional().default(sampleCandidates[0].id),
@@ -209,98 +204,14 @@ function RecommendationsPage() {
           ) : (
             ranked.map((r, index) => {
               const { job } = r.item;
-              const gap = candidateSkillGap(profileSkills, job.skills);
-              const score = Math.round(r.score * 100);
               return (
-                <Card
+                <JobMatchCard
                   key={job.id}
-                  data-peak={index === 0 ? "" : undefined}
-                  className={
-                    index === 0 ? "shadow-md ring-2 ring-primary/70" : undefined
-                  }
-                >
-                  <CardContent className="flex flex-col gap-3">
-                    <div className="flex items-start justify-between gap-4">
-                      <div>
-                        <p className="flex items-center gap-2 text-xs text-muted-foreground">
-                          #{index + 1}
-                          {index === 0 ? (
-                            <Badge className="bg-primary text-primary-foreground">
-                              Best match
-                            </Badge>
-                          ) : null}
-                        </p>
-                        <h2 className="font-medium">
-                          {job.url ? (
-                            <a
-                              href={job.url}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="hover:underline"
-                            >
-                              {job.title} ↗
-                            </a>
-                          ) : (
-                            job.title
-                          )}
-                        </h2>
-                        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
-                          <span className="flex items-center gap-1">
-                            <BuildingsIcon size={12} />
-                            {job.employer}
-                          </span>
-                          <span className="flex items-center gap-1">
-                            <MapPinIcon size={12} />
-                            {job.district}
-                          </span>
-                          <span>{job.employmentType}</span>
-                          <span>
-                            RM {formatSalaryRange(job.salaryMin, job.salaryMax)}
-                          </span>
-                        </p>
-                      </div>
-                      <div className="w-28 shrink-0 text-right">
-                        <p className="text-2xl font-semibold tabular-nums">
-                          {score}%
-                        </p>
-                        <p className="text-xs text-muted-foreground">
-                          match score
-                        </p>
-                        <Progress
-                          value={score}
-                          aria-label={`Match score for ${job.title}`}
-                          className="mt-1"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="flex flex-wrap gap-1">
-                      {gap.matched.map((s) => (
-                        <Badge
-                          key={s}
-                          variant="outline"
-                          className="border-green-500/40 bg-green-500/10 text-green-800 dark:text-green-400"
-                        >
-                          ✓ {s}
-                        </Badge>
-                      ))}
-                      {gap.missing.map((s) => (
-                        <Badge key={s} variant="outline">
-                          {s}
-                        </Badge>
-                      ))}
-                    </div>
-
-                    {job.accommodations ? (
-                      <p className="text-xs text-muted-foreground">
-                        <span className="font-medium text-foreground">
-                          Accommodations:
-                        </span>{" "}
-                        {job.accommodations}
-                      </p>
-                    ) : null}
-                  </CardContent>
-                </Card>
+                  job={job}
+                  rank={index + 1}
+                  score={r.score}
+                  gap={candidateSkillGap(profileSkills, job.skills)}
+                />
               );
             })
           )}

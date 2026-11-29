@@ -5,7 +5,7 @@ import { drizzleRepository } from "@/infra/data/drizzle-repository";
 import { memoryRepository } from "@/infra/data/memory-repository";
 import type { Repository } from "@/infra/data/repository";
 import { hasDatabase } from "@/lib/backend";
-import { requireUser } from "@/lib/require-user";
+import { requireRole, requireUser } from "@/lib/require-user";
 import { demoJobs } from "./demo-data";
 import {
   type JobListParams,
@@ -111,14 +111,14 @@ export const getJob = createServerFn({ method: "GET" })
 export const createJob = createServerFn({ method: "POST" })
   .validator((data: unknown) => jobInputSchema.parse(data))
   .handler(async ({ data }) => {
-    await requireUser();
+    await requireRole(["agency", "employer"]);
     return jobsRepository.create(data);
   });
 
 export const updateJob = createServerFn({ method: "POST" })
   .validator((data: unknown) => jobUpdateSchema.parse(data))
   .handler(async ({ data }) => {
-    await requireUser();
+    await requireRole(["agency", "employer"]);
     const { id, ...values } = data;
     return jobsRepository.update(id, values);
   });
@@ -126,7 +126,7 @@ export const updateJob = createServerFn({ method: "POST" })
 export const deleteJob = createServerFn({ method: "POST" })
   .validator((id: string) => z.string().min(1).parse(id))
   .handler(async ({ data: id }) => {
-    await requireUser();
+    await requireRole(["agency", "employer"]);
     await jobsRepository.remove(id);
     return { id };
   });

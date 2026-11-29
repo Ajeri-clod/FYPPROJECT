@@ -13,6 +13,17 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { authClient } from "@/lib/auth-client";
+import { ROLE_DESCRIPTION, ROLE_LABEL, type Role } from "@/lib/roles";
+
+/** One demo account per role (seeded server-side in `@/lib/auth`). */
+const DEMO_LOGINS: { role: Role; email: string }[] = [
+  { role: "agency", email: "agency@demo.my" },
+  { role: "employer", email: "employer@demo.my" },
+  { role: "jobseeker", email: "jobseeker@demo.my" },
+];
+
+const showDemoLogin =
+  import.meta.env.DEV || import.meta.env.VITE_DEMO_LOGIN === "true";
 
 export const Route = createFileRoute("/_auth/login")({
   component: LoginPage,
@@ -88,18 +99,27 @@ function LoginPage() {
           <Button type="submit" className="w-full" disabled={loading}>
             {loading ? "Signing in…" : "Sign in"}
           </Button>
-          {import.meta.env.DEV ? (
-            <Button
-              type="button"
-              variant="outline"
-              className="w-full"
-              disabled={loading}
-              onClick={() =>
-                signIn({ email: "dev@example.com", password: "password" })
-              }
-            >
-              Dev quick login
-            </Button>
+          {showDemoLogin ? (
+            <fieldset className="flex w-full flex-col gap-2 border-t border-border pt-3">
+              <legend className="mb-1 text-xs font-medium text-muted-foreground">
+                Demo login — choose a view
+              </legend>
+              {DEMO_LOGINS.map(({ role, email }) => (
+                <Button
+                  key={role}
+                  type="button"
+                  variant="outline"
+                  className="h-auto w-full flex-col items-start gap-0.5 py-2 text-left whitespace-normal"
+                  disabled={loading}
+                  onClick={() => signIn({ email, password: "password" })}
+                >
+                  <span className="font-medium">{ROLE_LABEL[role]}</span>
+                  <span className="text-xs font-normal text-muted-foreground">
+                    {ROLE_DESCRIPTION[role]}
+                  </span>
+                </Button>
+              ))}
+            </fieldset>
           ) : null}
           <div className="flex w-full items-center justify-between text-xs text-muted-foreground">
             <Link to="/register" className="text-foreground underline">

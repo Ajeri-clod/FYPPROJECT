@@ -9,7 +9,9 @@ import {
   PuzzlePieceIcon,
   SignOutIcon,
   UserCheckIcon,
+  UserFocusIcon,
   UserIcon,
+  UsersThreeIcon,
 } from "@phosphor-icons/react";
 import type { ComponentType } from "react";
 
@@ -46,6 +48,20 @@ export const commandMenuGroups: CommandMenuGroupConfig[] = [
     label: "Modules",
     items: [
       { key: "overview", label: "Overview", icon: GaugeIcon, href: "/" },
+      {
+        key: "my-matches",
+        label: "My Job Matches",
+        description: "Jobs that fit your skills",
+        icon: UserFocusIcon,
+        href: "/my-matches",
+      },
+      {
+        key: "candidates",
+        label: "Find Candidates",
+        description: "OKU candidates who fit a vacancy",
+        icon: UsersThreeIcon,
+        href: "/candidates",
+      },
       {
         key: "profiles",
         label: "OKU Profiles",

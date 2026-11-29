@@ -10,6 +10,8 @@ import {
   MagicWandIcon,
   PuzzlePieceIcon,
   UserCheckIcon,
+  UserFocusIcon,
+  UsersThreeIcon,
 } from "@phosphor-icons/react";
 
 export interface MenuItem {
@@ -25,7 +27,11 @@ export interface MenuGroup {
 
 export const mainMenuItems: MenuGroup[] = [
   {
-    items: [{ label: "Overview", href: "/", icon: GaugeIcon }],
+    items: [
+      { label: "Overview", href: "/", icon: GaugeIcon },
+      // Job-seeker home (only shown to the OKU job-seeker role).
+      { label: "My Job Matches", href: "/my-matches", icon: UserFocusIcon },
+    ],
   },
   {
     groupLabel: "OKU population",
@@ -61,6 +67,11 @@ export const mainMenuItems: MenuGroup[] = [
   {
     groupLabel: "Matching",
     items: [
+      {
+        label: "Find Candidates",
+        href: "/candidates",
+        icon: UsersThreeIcon,
+      },
       {
         label: "Job Recommendations",
         href: "/recommendations",
