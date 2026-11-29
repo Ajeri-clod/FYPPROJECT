@@ -129,3 +129,18 @@ bun run typecheck && bun run check && bun run test && bun run build
 ```
 
 See `CLAUDE.md` for the architecture and conventions.
+
+## Host it on Render (free)
+
+The repo includes `render.yaml` + `Dockerfile`, so Render sets everything up:
+
+1. Sign in at https://dashboard.render.com with GitHub.
+2. **New → Blueprint**, pick this repository, then **Apply**.
+3. Wait for the first deploy (about 5–10 minutes), then open the
+   `https://<name>.onrender.com` link. The login page shows the three demo views.
+
+Notes: the free plan sleeps after 15 minutes without visitors (the first visit
+then takes about a minute). There is no database, so registrations, job-seeker
+profiles and edited postings reset when the service restarts; the demo
+accounts come back automatically. Pushing to `main` redeploys.
+Real job postings for the hosted version go in `src/data/jobs-published.json`.

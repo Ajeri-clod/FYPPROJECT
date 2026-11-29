@@ -28,7 +28,18 @@ const importedFiles = import.meta.glob<ImportedJob[]>(
   "/src/data/jobs-imported.json",
   { eager: true, import: "default" },
 );
-const importedJobs: ImportedJob[] = Object.values(importedFiles)[0] ?? [];
+/**
+ * Postings published with the app for the hosted demo (committed, unlike
+ * jobs-imported.json). Used when there is no local import.
+ */
+const publishedFiles = import.meta.glob<ImportedJob[]>(
+  "/src/data/jobs-published.json",
+  { eager: true, import: "default" },
+);
+const localJobs: ImportedJob[] = Object.values(importedFiles)[0] ?? [];
+const importedJobs: ImportedJob[] = localJobs.length
+  ? localJobs
+  : (Object.values(publishedFiles)[0] ?? []);
 
 /** Seed rows for the in-memory backend: imported postings, else the samples. */
 const seedJobs: Job[] = importedJobs.length

@@ -1,0 +1,13 @@
+node_modules
+.output
+.nitro
+.tanstack
+.git
+.env*
+*.xlsx
+*.xls
+*.csv
+data/raw
+scraper/output
+scraper/.venv
+coverage

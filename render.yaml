@@ -1,0 +1,21 @@
+# Render Blueprint — Dashboard → New → Blueprint → pick this repository.
+# Free web service, no database: data and logins live in memory and reset
+# when the service restarts (the demo accounts are recreated automatically).
+services:
+  - type: web
+    name: oku-jobs-selangor
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /login
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Session-signing secret, generated once by Render.
+      - key: BETTER_AUTH_SECRET
+        generateValue: true
+      # Seed the Agency / Employer / OKU Job-seeker demo accounts.
+      - key: DEMO_LOGIN
+        value: "true"

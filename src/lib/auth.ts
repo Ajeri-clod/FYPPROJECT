@@ -53,7 +53,9 @@ export const auth = betterAuth({
   // Leave baseURL unset in zero-config dev: better-auth then derives the origin
   // from the request, so login works on whatever port `bun dev` lands on. Set
   // BETTER_AUTH_URL in production (and the secret fails closed there).
-  baseURL: process.env.BETTER_AUTH_URL,
+  // On Render, RENDER_EXTERNAL_URL (e.g. https://oku-jobs.onrender.com) is set
+  // automatically, so the hosted demo needs no extra setting.
+  baseURL: process.env.BETTER_AUTH_URL ?? process.env.RENDER_EXTERNAL_URL,
   secret,
   database,
   emailAndPassword: {
