@@ -33,6 +33,7 @@ import { allJobsQuery } from "@/features/jobs/queries";
 import { parseSkills } from "@/features/jobs/schema";
 import { candidateText } from "@/features/matching/candidates";
 import { jobText } from "@/features/matching/evaluation";
+import { MatchExplanation } from "@/features/matching/JobMatchCard";
 import { candidateSkillGap } from "@/features/matching/skill-gap";
 import { rankBySimilarity } from "@/features/matching/tfidf";
 import { candidatePoolQuery } from "@/features/seekers/queries";
@@ -254,7 +255,7 @@ function CandidatesPage() {
                           {score}%
                         </p>
                         <p className="text-xs text-muted-foreground">
-                          match score
+                          text match
                         </p>
                         <Progress
                           value={score}
@@ -290,11 +291,7 @@ function CandidatesPage() {
                         </Badge>
                       ))}
                     </div>
-                    <p className="text-xs text-muted-foreground">
-                      Has {gap.matched.length} of{" "}
-                      {gap.matched.length + gap.missing.length} required skills
-                      ({gap.coverage}%).
-                    </p>
+                    <MatchExplanation gap={gap} sharedTerms={r.sharedTerms} />
                   </CardContent>
                 </Card>
               );

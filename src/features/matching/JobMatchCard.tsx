@@ -4,6 +4,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import type { Job } from "@/db/schema";
 import { formatSalaryRange } from "@/lib/oku-format";
+import { extraSharedWords } from "./explain";
 import type { CandidateGap } from "./skill-gap";
 
 /**
@@ -16,12 +17,15 @@ export function JobMatchCard({
   rank,
   score: rawScore,
   gap,
+  sharedTerms = [],
 }: {
   job: Job;
   rank: number;
   /** Cosine similarity, 0–1. */
   score: number;
   gap: CandidateGap;
+  /** Terms the profile and job share (from `rankBySimilarity`). */
+  sharedTerms?: string[];
 }) {
   const score = Math.round(rawScore * 100);
   return (
@@ -69,7 +73,7 @@ export function JobMatchCard({
           </div>
           <div className="w-28 shrink-0 text-right">
             <p className="text-2xl font-semibold tabular-nums">{score}%</p>
-            <p className="text-xs text-muted-foreground">match score</p>
+            <p className="text-xs text-muted-foreground">text match</p>
             <Progress
               value={score}
               aria-label={`Match score for ${job.title}`}
@@ -94,6 +98,7 @@ export function JobMatchCard({
             </Badge>
           ))}
         </div>
+        <MatchExplanation gap={gap} sharedTerms={sharedTerms} />
 
         {job.accommodations ? (
           <p className="text-xs text-muted-foreground">
@@ -103,5 +108,35 @@ export function JobMatchCard({
         ) : null}
       </CardContent>
     </Card>
+  );
+}
+
+/**
+ * Two different numbers, explained: the big % is the TF-IDF text match (which
+ * decides the rank); the checklist counts only the listed required skills.
+ */
+export function MatchExplanation({
+  gap,
+  sharedTerms,
+}: {
+  gap: CandidateGap;
+  sharedTerms: string[];
+}) {
+  const total = gap.matched.length + gap.missing.length;
+  const extra = extraSharedWords(sharedTerms, gap.matched);
+  return (
+    <p className="text-xs text-muted-foreground">
+      Skills checklist: {gap.matched.length} of {total} required skills.
+      {extra.length > 0 ? (
+        <>
+          {" "}
+          Text match also found:{" "}
+          <span className="font-medium text-foreground">
+            {extra.join(", ")}
+          </span>
+          .
+        </>
+      ) : null}
+    </p>
   );
 }

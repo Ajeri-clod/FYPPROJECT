@@ -402,6 +402,7 @@ function Matches({ profile }: { profile: SeekerProfile }) {
               job={r.item.job}
               rank={index + 1}
               score={r.score}
+              sharedTerms={r.sharedTerms}
               gap={candidateSkillGap(profile.skills, r.item.job.skills)}
             />
           ))

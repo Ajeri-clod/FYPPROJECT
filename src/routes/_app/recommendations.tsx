@@ -210,6 +210,7 @@ function RecommendationsPage() {
                   job={job}
                   rank={index + 1}
                   score={r.score}
+                  sharedTerms={r.sharedTerms}
                   gap={candidateSkillGap(profileSkills, job.skills)}
                 />
               );
