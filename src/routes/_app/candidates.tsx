@@ -33,7 +33,12 @@ import { allJobsQuery } from "@/features/jobs/queries";
 import { parseSkills } from "@/features/jobs/schema";
 import { candidateText } from "@/features/matching/candidates";
 import { jobText } from "@/features/matching/evaluation";
-import { MatchExplanation } from "@/features/matching/JobMatchCard";
+import {
+  isPeak,
+  MatchExplanation,
+  RankBadge,
+  StrengthBadge,
+} from "@/features/matching/JobMatchCard";
 import { candidateSkillGap } from "@/features/matching/skill-gap";
 import { rankBySimilarity } from "@/features/matching/tfidf";
 import { candidatePoolQuery } from "@/features/seekers/queries";
@@ -219,9 +224,11 @@ function CandidatesPage() {
               return (
                 <Card
                   key={c.id}
-                  data-peak={rank === 1 ? "" : undefined}
+                  data-peak={isPeak(rank, r.score) ? "" : undefined}
                   className={
-                    rank === 1 ? "shadow-md ring-2 ring-primary/70" : undefined
+                    isPeak(rank, r.score)
+                      ? "shadow-md ring-2 ring-primary/70"
+                      : undefined
                   }
                 >
                   <CardContent className="flex flex-col gap-3">
@@ -229,11 +236,7 @@ function CandidatesPage() {
                       <div>
                         <p className="flex items-center gap-2 text-xs text-muted-foreground">
                           #{rank}
-                          {rank === 1 ? (
-                            <Badge className="bg-primary text-primary-foreground">
-                              Best match
-                            </Badge>
-                          ) : null}
+                          <RankBadge rank={rank} score={r.score} />
                           {c.source === "registered" ? (
                             <Badge variant="outline">Registered</Badge>
                           ) : null}
@@ -257,6 +260,7 @@ function CandidatesPage() {
                         <p className="text-xs text-muted-foreground">
                           text match
                         </p>
+                        <StrengthBadge score={r.score} className="mt-1" />
                         <Progress
                           value={score}
                           aria-label={`Match score for ${c.label}`}
@@ -291,7 +295,11 @@ function CandidatesPage() {
                         </Badge>
                       ))}
                     </div>
-                    <MatchExplanation gap={gap} sharedTerms={r.sharedTerms} />
+                    <MatchExplanation
+                      gap={gap}
+                      sharedTerms={r.sharedTerms}
+                      score={r.score}
+                    />
                   </CardContent>
                 </Card>
               );
@@ -301,6 +309,7 @@ function CandidatesPage() {
       </div>
 
       <SourceNote>
+        Match strength: Strong ≥ 40%, Fair 20–39%, Weak below 20% text match.
         Reverse Content-Based Filtering: the vacancy text (skills, title,
         description) is compared with every candidate profile using TF-IDF and
         cosine similarity. "Registered" candidates are OKU job-seekers who chose

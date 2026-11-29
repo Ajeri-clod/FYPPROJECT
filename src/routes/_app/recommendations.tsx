@@ -220,6 +220,7 @@ function RecommendationsPage() {
       </div>
 
       <SourceNote>
+        Match strength: Strong ≥ 40%, Fair 20–39%, Weak below 20% text match.
         Content-Based Filtering: profile and job texts → TF-IDF vectors → cosine
         similarity, ranked high to low. ✓ marks required skills the job-seeker
         already has. Job-seeker profiles are synthetic samples until real

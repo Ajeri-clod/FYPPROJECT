@@ -4,13 +4,19 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import type { Job } from "@/db/schema";
 import { formatSalaryRange } from "@/lib/oku-format";
-import { extraSharedWords } from "./explain";
+import {
+  extraSharedWords,
+  MATCH_STRENGTH_LABEL,
+  type MatchStrength,
+  matchStrength,
+} from "./explain";
 import type { CandidateGap } from "./skill-gap";
 
 /**
  * One recommended job: rank, match score, and which required skills the
  * job-seeker already has (✓) or still needs. Rank 1 is emphasised as the
- * "Best match". Shared by Job Recommendations and My Job Matches.
+ * "Best match" — unless its score is weak, when it is only the "Top result".
+ * Shared by Job Recommendations and My Job Matches.
  */
 export function JobMatchCard({
   job,
@@ -30,19 +36,17 @@ export function JobMatchCard({
   const score = Math.round(rawScore * 100);
   return (
     <Card
-      data-peak={rank === 1 ? "" : undefined}
-      className={rank === 1 ? "shadow-md ring-2 ring-primary/70" : undefined}
+      data-peak={isPeak(rank, rawScore) ? "" : undefined}
+      className={
+        isPeak(rank, rawScore) ? "shadow-md ring-2 ring-primary/70" : undefined
+      }
     >
       <CardContent className="flex flex-col gap-3">
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="flex items-center gap-2 text-xs text-muted-foreground">
               #{rank}
-              {rank === 1 ? (
-                <Badge className="bg-primary text-primary-foreground">
-                  Best match
-                </Badge>
-              ) : null}
+              <RankBadge rank={rank} score={rawScore} />
             </p>
             <h2 className="font-medium">
               {job.url ? (
@@ -74,6 +78,7 @@ export function JobMatchCard({
           <div className="w-28 shrink-0 text-right">
             <p className="text-2xl font-semibold tabular-nums">{score}%</p>
             <p className="text-xs text-muted-foreground">text match</p>
+            <StrengthBadge score={rawScore} className="mt-1" />
             <Progress
               value={score}
               aria-label={`Match score for ${job.title}`}
@@ -98,7 +103,11 @@ export function JobMatchCard({
             </Badge>
           ))}
         </div>
-        <MatchExplanation gap={gap} sharedTerms={sharedTerms} />
+        <MatchExplanation
+          gap={gap}
+          sharedTerms={sharedTerms}
+          score={rawScore}
+        />
 
         {job.accommodations ? (
           <p className="text-xs text-muted-foreground">
@@ -118,9 +127,12 @@ export function JobMatchCard({
 export function MatchExplanation({
   gap,
   sharedTerms,
+  score,
 }: {
   gap: CandidateGap;
   sharedTerms: string[];
+  /** Text-match score, 0–1 — adds a caution when the match is weak. */
+  score: number;
 }) {
   const total = gap.matched.length + gap.missing.length;
   const extra = extraSharedWords(sharedTerms, gap.matched);
@@ -137,6 +149,56 @@ export function MatchExplanation({
           .
         </>
       ) : null}
+      {matchStrength(score) === "weak" ? (
+        <>
+          {" "}
+          <span className="font-medium text-foreground">
+            Weak match — missing key skills; treat as a lead, not a
+            recommendation.
+          </span>
+        </>
+      ) : null}
     </p>
+  );
+}
+
+/** Rank 1 gets the highlighted card only when it is at least a fair match. */
+export function isPeak(rank: number, score: number): boolean {
+  return rank === 1 && matchStrength(score) !== "weak";
+}
+
+/** "Best match" for a fair/strong rank 1; a plain "Top result" when weak. */
+export function RankBadge({ rank, score }: { rank: number; score: number }) {
+  if (rank !== 1) return null;
+  return isPeak(rank, score) ? (
+    <Badge className="bg-primary text-primary-foreground">Best match</Badge>
+  ) : (
+    <Badge variant="outline">Top result</Badge>
+  );
+}
+
+const STRENGTH_CLASS: Record<MatchStrength, string> = {
+  strong:
+    "border-green-500/40 bg-green-500/10 text-green-800 dark:text-green-400",
+  fair: "border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-400",
+  weak: "text-muted-foreground",
+};
+
+/** Strong (≥ 40%) / Fair (20–39%) / Weak (< 20%) label under the score. */
+export function StrengthBadge({
+  score,
+  className,
+}: {
+  score: number;
+  className?: string;
+}) {
+  const strength = matchStrength(score);
+  return (
+    <Badge
+      variant="outline"
+      className={`${STRENGTH_CLASS[strength]} ${className ?? ""}`}
+    >
+      {MATCH_STRENGTH_LABEL[strength]}
+    </Badge>
   );
 }

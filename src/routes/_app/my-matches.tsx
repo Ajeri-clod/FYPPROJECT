@@ -109,6 +109,7 @@ function MyMatchesPage() {
       </div>
 
       <SourceNote>
+        Match strength: Strong ≥ 40%, Fair 20–39%, Weak below 20% text match.
         Matching uses Content-Based Filtering (TF-IDF + cosine similarity) on
         your skills, education and experience only. Your disability category is
         private: it is never scored and never shown to employers.
