@@ -13,7 +13,7 @@ import { RankedBars } from "@/components/oku/RankedBars";
 import { SampleDataBadge, SourceNote } from "@/components/oku/SourceNote";
 import { Button } from "@/components/ui/button";
 import { allJobsQuery } from "@/features/jobs/queries";
-import { isSampleData } from "@/features/jobs/schema";
+import { isSampleData, monthlySalaryMidpoint } from "@/features/jobs/schema";
 import { countSkills } from "@/features/matching/skill-gap";
 import { formatNumber, formatPercent, percentOf } from "@/lib/oku-format";
 
@@ -42,13 +42,15 @@ function LabourMarketPage() {
 
   const insights = useMemo(() => {
     const open = jobs.filter((j) => j.status === "open");
+    // Only real monthly ranges: placeholder (RM1) and hourly salaries are skipped.
     const midpoints = open
-      .filter((j) => j.salaryMin != null && j.salaryMax != null)
-      .map((j) => ((j.salaryMin ?? 0) + (j.salaryMax ?? 0)) / 2);
+      .map(monthlySalaryMidpoint)
+      .filter((m): m is number => m != null);
     return {
       open,
       employers: new Set(open.map((j) => j.employer)).size,
       medianSalary: median(midpoints),
+      withSalary: midpoints.length,
       withAccommodations: open.filter((j) => j.accommodations?.trim()).length,
       byIndustry: tally(open.map((j) => j.industry)),
       byDistrict: tally(open.map((j) => j.district)),
@@ -90,9 +92,13 @@ function LabourMarketPage() {
         />
         <StatCard
           label="Median monthly salary"
-          value={`RM ${formatNumber(Math.round(insights.medianSalary))}`}
+          value={
+            insights.withSalary
+              ? `RM ${formatNumber(Math.round(insights.medianSalary))}`
+              : "–"
+          }
           icon={CurrencyCircleDollarIcon}
-          sub="Mid-point of advertised range"
+          sub={`Mid-point of range · ${formatNumber(insights.withSalary)} postings with a monthly salary`}
         />
         <StatCard
           label="Offer accommodations"

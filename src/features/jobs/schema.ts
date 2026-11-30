@@ -119,3 +119,21 @@ export function parseSkills(skills: string | null | undefined): string[] {
   }
   return out;
 }
+
+/**
+ * Lowest believable monthly salary (RM). Scraped postings sometimes use a
+ * placeholder minimum (e.g. RM1) or give hourly rates (e.g. RM1–9); anything
+ * below this is not a monthly salary and is left out of salary statistics.
+ */
+export const MIN_MONTHLY_SALARY = 500;
+
+/** Mid-point of a posting's advertised monthly salary, or null if unusable. */
+export function monthlySalaryMidpoint(job: {
+  salaryMin: number | null;
+  salaryMax: number | null;
+}): number | null {
+  const { salaryMin: min, salaryMax: max } = job;
+  if (min == null || max == null) return null;
+  if (min < MIN_MONTHLY_SALARY || max < min) return null;
+  return (min + max) / 2;
+}
