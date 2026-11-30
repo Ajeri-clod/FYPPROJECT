@@ -1,4 +1,3 @@
-import { inferAdditionalFields } from "better-auth/client/plugins";
 import { createAuthClient } from "better-auth/react";
 
 /**
@@ -9,12 +8,6 @@ import { createAuthClient } from "better-auth/react";
  */
 export const authClient = createAuthClient({
   baseURL: import.meta.env.VITE_BETTER_AUTH_URL,
-  // Mirrors the server's `user.additionalFields` so sign-up can send a role.
-  plugins: [
-    inferAdditionalFields({
-      user: { role: { type: "string", required: false } },
-    }),
-  ],
 });
 
 export const { signIn, signUp, signOut, useSession } = authClient;

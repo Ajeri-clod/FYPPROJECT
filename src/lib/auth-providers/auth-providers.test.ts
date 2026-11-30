@@ -48,7 +48,7 @@ describe("externalJwtAuthProvider", () => {
       new Headers({ cookie: "session=tok-123" }),
     );
     expect(session).toEqual({
-      user: { id: "7", email: "a@b.com", name: "Ada", role: "jobseeker" },
+      user: { id: "7", email: "a@b.com", name: "Ada" },
     });
     expect(fetchMock).toHaveBeenCalledOnce();
   });
@@ -120,13 +120,7 @@ describe("remoteBetterAuthProvider", () => {
       new Headers({ cookie: "better-auth.session=abc" }),
     );
     expect(session).toEqual({
-      user: {
-        id: "u1",
-        email: "a@b.com",
-        name: "Ada",
-        image: null,
-        role: "jobseeker",
-      },
+      user: { id: "u1", email: "a@b.com", name: "Ada", image: null },
     });
   });
 
@@ -171,13 +165,7 @@ describe("remoteAuthjsProvider", () => {
       new Headers({ cookie: "authjs.session-token=abc" }),
     );
     expect(session).toEqual({
-      user: {
-        id: "a@b.com",
-        email: "a@b.com",
-        name: "Ada",
-        image: undefined,
-        role: "jobseeker",
-      },
+      user: { id: "a@b.com", email: "a@b.com", name: "Ada", image: undefined },
     });
   });
 

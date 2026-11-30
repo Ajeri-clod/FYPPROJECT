@@ -8,8 +8,6 @@ import {
   type CommandMenuItemConfig,
   commandMenuGroups,
 } from "@/lib/command-menu-items";
-import { useCurrentUser } from "@/lib/current-user";
-import { canAccess } from "@/lib/roles";
 import { bottomMenuItems, mainMenuItems } from "@/lib/sidebar-items";
 
 const GROUP_BASE_CLASS =
@@ -28,16 +26,6 @@ export function CommandMenu({ open, onOpenChange }: CommandMenuProps) {
   const navigate = useNavigate();
   const { resolvedTheme, setTheme } = useTheme();
   const [search, setSearch] = useState("");
-  const { role } = useCurrentUser();
-  // Only offer pages this role can open (Login/logout stays for everyone).
-  const allowed = (href?: string) =>
-    !href || href === "/login" || canAccess(role, href);
-  const groups = commandMenuGroups
-    .map((group) => ({
-      ...group,
-      items: group.items.filter((item) => allowed(item.href)),
-    }))
-    .filter((group) => group.items.length > 0);
 
   useEffect(() => {
     const down = (e: KeyboardEvent) => {
@@ -123,35 +111,33 @@ export function CommandMenu({ open, onOpenChange }: CommandMenuProps) {
               {[
                 ...mainMenuItems.flatMap((group) => group.items),
                 ...bottomMenuItems,
-              ]
-                .filter((item) => allowed(item.href))
-                .map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <Command.Item
-                      key={item.label}
-                      value={item.label}
-                      onSelect={() =>
-                        runCommand(() => navigate({ to: item.href }))
-                      }
-                      className={NEUTRAL_ITEM_CLASSES}
-                    >
-                      <Icon
-                        size={18}
-                        className="mr-3 text-gray-600 dark:text-gray-400"
-                      />
-                      <span className="text-foreground">{item.label}</span>
-                      <span className="ml-auto text-xs text-gray-400 dark:text-gray-500">
-                        Go to {item.label.toLowerCase()}
-                      </span>
-                    </Command.Item>
-                  );
-                })}
+              ].map((item) => {
+                const Icon = item.icon;
+                return (
+                  <Command.Item
+                    key={item.label}
+                    value={item.label}
+                    onSelect={() =>
+                      runCommand(() => navigate({ to: item.href }))
+                    }
+                    className={NEUTRAL_ITEM_CLASSES}
+                  >
+                    <Icon
+                      size={18}
+                      className="mr-3 text-gray-600 dark:text-gray-400"
+                    />
+                    <span className="text-foreground">{item.label}</span>
+                    <span className="ml-auto text-xs text-gray-400 dark:text-gray-500">
+                      Go to {item.label.toLowerCase()}
+                    </span>
+                  </Command.Item>
+                );
+              })}
             </Command.Group>
 
-            {groups.map((group, index) => {
+            {commandMenuGroups.map((group, index) => {
               const groupClassName =
-                index !== groups.length - 1
+                index !== commandMenuGroups.length - 1
                   ? `mb-2 ${GROUP_BASE_CLASS}`
                   : GROUP_BASE_CLASS;
 

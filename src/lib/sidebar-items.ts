@@ -27,11 +27,7 @@ export interface MenuGroup {
 
 export const mainMenuItems: MenuGroup[] = [
   {
-    items: [
-      { label: "Overview", href: "/", icon: GaugeIcon },
-      // Job-seeker home (only shown to the OKU job-seeker role).
-      { label: "My Job Matches", href: "/my-matches", icon: UserFocusIcon },
-    ],
+    items: [{ label: "Overview", href: "/", icon: GaugeIcon }],
   },
   {
     groupLabel: "OKU population",
@@ -72,6 +68,7 @@ export const mainMenuItems: MenuGroup[] = [
         href: "/candidates",
         icon: UsersThreeIcon,
       },
+      { label: "My Job Matches", href: "/my-matches", icon: UserFocusIcon },
       {
         label: "Job Recommendations",
         href: "/recommendations",

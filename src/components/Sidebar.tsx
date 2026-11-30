@@ -13,8 +13,6 @@ import {
   SidebarRail,
 } from "@/components/ui/sidebar";
 import { appConfig } from "@/config/app";
-import { useCurrentUser } from "@/lib/current-user";
-import { canAccess, ROLE_LABEL } from "@/lib/roles";
 import type { MenuItem } from "@/lib/sidebar-items";
 
 // Whether `href` matches the current path (exact, or a parent of a nested route).
@@ -58,20 +56,9 @@ const ACTIVE_CLASSES =
 
 export function AppSidebar() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const { role } = useCurrentUser();
-  // Each role sees only the pages it can open (see `@/lib/roles`).
-  const mainGroups = appConfig.nav.main
-    .map((group) => ({
-      ...group,
-      items: group.items.filter((item) => canAccess(role, item.href)),
-    }))
-    .filter((group) => group.items.length > 0);
-  const bottomItems = appConfig.nav.bottom.filter((item) =>
-    canAccess(role, item.href),
-  );
   const activeHref = activeHrefFor(pathname, [
-    ...mainGroups.flatMap((group) => group.items.map((i) => i.href)),
-    ...bottomItems.map((i) => i.href),
+    ...appConfig.nav.main.flatMap((group) => group.items.map((i) => i.href)),
+    ...appConfig.nav.bottom.map((i) => i.href),
   ]);
 
   const renderMenuItem = (item: MenuItem) => {
@@ -101,17 +88,14 @@ export function AppSidebar() {
         aria-label="Main navigation"
         className="flex min-h-0 flex-1 flex-col"
       >
-        <SidebarHeader className="h-16 justify-center gap-0 border-b border-sidebar-border">
+        <SidebarHeader className="h-16 justify-center border-b border-sidebar-border">
           <span className="truncate px-1 text-base font-semibold tracking-tight group-data-[collapsible=icon]:hidden">
             {appConfig.name}
-          </span>
-          <span className="truncate px-1 text-xs text-muted-foreground group-data-[collapsible=icon]:hidden">
-            {ROLE_LABEL[role]} view
           </span>
         </SidebarHeader>
 
         <SidebarContent>
-          {mainGroups.map((group, groupIndex) => (
+          {appConfig.nav.main.map((group, groupIndex) => (
             <SidebarGroup key={group.groupLabel ?? `group-${groupIndex}`}>
               {group.groupLabel && (
                 <SidebarGroupLabel>{group.groupLabel}</SidebarGroupLabel>
@@ -123,9 +107,11 @@ export function AppSidebar() {
           ))}
         </SidebarContent>
 
-        {bottomItems.length > 0 && (
+        {appConfig.nav.bottom.length > 0 && (
           <SidebarFooter className="border-t border-sidebar-border">
-            <SidebarMenu>{bottomItems.map(renderMenuItem)}</SidebarMenu>
+            <SidebarMenu>
+              {appConfig.nav.bottom.map(renderMenuItem)}
+            </SidebarMenu>
           </SidebarFooter>
         )}
       </nav>

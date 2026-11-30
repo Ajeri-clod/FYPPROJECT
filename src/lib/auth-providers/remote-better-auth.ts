@@ -1,5 +1,4 @@
 import type { AuthProvider } from "@/lib/auth-provider";
-import { toRole } from "@/lib/roles";
 
 /**
  * Auth preset wiring — **remote better-auth** (the `hono-drizzle-betterauth`
@@ -41,19 +40,11 @@ export const remoteBetterAuthProvider: AuthProvider = {
     });
     if (!res.ok) return null;
     const data = (await res.json().catch(() => null)) as {
-      user?: {
-        id: string;
-        email: string;
-        name: string;
-        image?: string | null;
-        role?: string;
-      };
+      user?: { id: string; email: string; name: string; image?: string | null };
     } | null;
     if (!data?.user) return null;
     const { id, email, name, image } = data.user;
-    return {
-      user: { id, email, name, image, role: toRole(data.user.role) },
-    };
+    return { user: { id, email, name, image } };
   },
 
   async handler(request) {

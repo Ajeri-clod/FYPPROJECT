@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { sampleCandidates } from "@/features/matching/candidates";
 import { memoryRepository } from "@/infra/data/memory-repository";
 import type { Repository } from "@/infra/data/repository";
-import { requireRole } from "@/lib/require-user";
+import { requireUser } from "@/lib/require-user";
 import {
   type PoolCandidate,
   type SeekerProfile,
@@ -15,15 +15,15 @@ import {
  * when the server restarts, like the zero-config auth store. Bind a
  * `drizzleRepository` here to persist them in Postgres.
  *
- * The demo job-seeker account starts with a filled-in profile so the
- * "OKU Job-seeker" and "Employer" views both have something to show.
+ * The demo account starts with a filled-in profile so My Job Matches and
+ * Find Candidates have a registered profile to show.
  */
 const profilesRepository: Repository<SeekerProfile, SeekerProfile> =
   memoryRepository<SeekerProfile, SeekerProfile>(
     [
       {
-        email: "jobseeker@demo.my",
-        name: "Aina (OKU job-seeker)",
+        email: "dev@example.com",
+        name: "Demo User",
         district: "Petaling Jaya",
         education: "Diploma in Information Technology",
         skills:
@@ -41,7 +41,7 @@ const profilesRepository: Repository<SeekerProfile, SeekerProfile> =
 /** The signed-in job-seeker's own profile, or `null` before they fill it in. */
 export const getMyProfile = createServerFn({ method: "GET" }).handler(
   async () => {
-    const user = await requireRole(["jobseeker"]);
+    const user = await requireUser();
     return profilesRepository.getOne(user.email);
   },
 );
@@ -50,7 +50,7 @@ export const getMyProfile = createServerFn({ method: "GET" }).handler(
 export const saveMyProfile = createServerFn({ method: "POST" })
   .validator((data: SeekerProfileInput) => seekerProfileSchema.parse(data))
   .handler(async ({ data }) => {
-    const user = await requireRole(["jobseeker"]);
+    const user = await requireUser();
     const existing = await profilesRepository.getOne(user.email);
     if (existing) {
       return profilesRepository.update(user.email, data);
@@ -70,7 +70,7 @@ export const saveMyProfile = createServerFn({ method: "POST" })
  */
 export const listCandidatePool = createServerFn({ method: "GET" }).handler(
   async (): Promise<PoolCandidate[]> => {
-    await requireRole(["agency", "employer"]);
+    await requireUser();
     const { rows } = await profilesRepository.list({
       page: 1,
       pageSize: 10_000,

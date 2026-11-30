@@ -1,5 +1,4 @@
 import type { AuthProvider } from "@/lib/auth-provider";
-import { toRole } from "@/lib/roles";
 
 /**
  * Auth preset wiring — **remote Auth.js / NextAuth** (the `hono-drizzle-authjs`
@@ -47,15 +46,7 @@ export const remoteAuthjsProvider: AuthProvider = {
     } | null;
     if (!data?.user?.email) return null;
     const { id, email, name, image } = data.user;
-    return {
-      user: {
-        id: id ?? email,
-        email,
-        name: name ?? email,
-        image,
-        role: toRole(undefined),
-      },
-    };
+    return { user: { id: id ?? email, email, name: name ?? email, image } };
   },
 
   async handler(request) {

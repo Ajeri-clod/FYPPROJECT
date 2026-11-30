@@ -22,7 +22,7 @@ proposal:
 
 **Windows:** double-click `start-dashboard.bat`. On first run it installs the
 packages, then starts the server and opens http://localhost:3000. Click
-one of the **demo views** (Agency / Policymaker, Employer, OKU Job-seeker). Needs [Node.js](https://nodejs.org) (LTS). Keep the window
+**Demo login**. Needs [Node.js](https://nodejs.org) (LTS). Keep the window
 open while you use the dashboard.
 
 **Share a temporary link** (e.g. for a supervisor to try it on her own
@@ -30,7 +30,7 @@ device): double-click `share-dashboard.bat`. It starts the dashboard and opens
 a free Cloudflare quick tunnel, then prints a link like
 `https://some-words.trycloudflare.com`. The link works only while both windows
 stay open and the PC is awake, and it changes every run. Anyone with the link
-can open the dashboard through one of the **demo views** (Agency / Policymaker, Employer, OKU Job-seeker), so share it only with the
+can open the dashboard through **Demo login**, so share it only with the
 people who need it. The dashboard shows aggregated statistics only.
 
 **Command line:**
@@ -40,7 +40,7 @@ bun install
 bun run dev
 ```
 
-Open http://localhost:3000 and click one of the **demo views** (Agency / Policymaker, Employer, OKU Job-seeker). No database needed:
+Open http://localhost:3000 and click **Demo login**. No database needed:
 data lives in memory (set `DATABASE_URL` to switch to Postgres).
 
 ## Data
@@ -137,7 +137,7 @@ The repo includes `render.yaml` + `Dockerfile`, so Render sets everything up:
 1. Sign in at https://dashboard.render.com with GitHub.
 2. **New → Blueprint**, pick this repository, then **Apply**.
 3. Wait for the first deploy (about 5–10 minutes), then open the
-   `https://<name>.onrender.com` link. The login page shows the three demo views.
+   `https://<name>.onrender.com` link. Click **Demo login** on the login page.
 
 Notes: the free plan sleeps after 15 minutes without visitors (the first visit
 then takes about a minute). There is no database, so registrations, job-seeker
