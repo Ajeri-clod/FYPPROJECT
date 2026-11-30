@@ -5,7 +5,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { sampleCandidates } from "./candidates";
+import { candidates } from "./candidate-pool";
 
 export const CUSTOM_PROFILE = "custom";
 
@@ -29,7 +29,7 @@ export function CandidateSelect({
   allowCustom?: boolean;
 }) {
   const items = [
-    ...sampleCandidates.map((c) => ({
+    ...candidates.map((c) => ({
       value: c.id,
       label: `${c.id} · ${c.district} · ${level(c.education)}`,
     })),

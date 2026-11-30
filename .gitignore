@@ -71,3 +71,7 @@ __pycache__/
 # scraped job postings loaded by `bun run import-jobs` (kept out of git so a
 # fresh download of the project never overwrites them)
 src/data/jobs-imported.json
+
+# Real OKU job-seeker data (personal data) - stays on this computer only.
+/private-data/
+src/data/jobseekers-local.json

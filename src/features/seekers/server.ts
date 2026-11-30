@@ -1,5 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
-import { sampleCandidates } from "@/features/matching/candidates";
+import {
+  candidates,
+  usingRealCandidates,
+} from "@/features/matching/candidate-pool";
 import { memoryRepository } from "@/infra/data/memory-repository";
 import type { Repository } from "@/infra/data/repository";
 import { requireUser } from "@/lib/require-user";
@@ -86,15 +89,15 @@ export const listCandidatePool = createServerFn({ method: "GET" }).handler(
         skills: p.skills,
         experience: p.experience,
       }));
-    const samples = sampleCandidates.map((c) => ({
+    const others = candidates.map((c) => ({
       id: c.id,
-      label: `Sample ${c.id}`,
-      source: "sample" as const,
+      label: usingRealCandidates ? `Job-seeker ${c.id}` : `Sample ${c.id}`,
+      source: usingRealCandidates ? ("oku-data" as const) : ("sample" as const),
       district: c.district,
       education: c.education,
       skills: c.skills,
       experience: c.experience,
     }));
-    return [...registered, ...samples];
+    return [...registered, ...others];
   },
 );

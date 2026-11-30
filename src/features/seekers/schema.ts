@@ -42,7 +42,8 @@ export type SeekerProfile = SeekerProfileInput & {
 export type PoolCandidate = {
   id: string;
   label: string;
-  source: "sample" | "registered";
+  /** sample = synthetic; oku-data = real profiles imported on this computer. */
+  source: "sample" | "oku-data" | "registered";
   district: string;
   education: string;
   skills: string;

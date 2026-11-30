@@ -313,7 +313,8 @@ function CandidatesPage() {
         Reverse Content-Based Filtering: the vacancy text (skills, title,
         description) is compared with every candidate profile using TF-IDF and
         cosine similarity. "Registered" candidates are OKU job-seekers who chose
-        to be visible to employers; "Sample" profiles are synthetic stand-ins.
+        to be visible to employers; the other profiles are synthetic samples, or
+        the real OKU profiles when they have been loaded on this computer.
         Contact registered candidates through JKM or PERKESO job-placement
         officers.
       </SourceNote>

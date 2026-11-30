@@ -11,3 +11,5 @@ data/raw
 scraper/output
 scraper/.venv
 coverage
+private-data
+src/data/jobseekers-local.json
