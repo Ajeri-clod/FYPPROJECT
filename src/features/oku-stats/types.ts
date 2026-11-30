@@ -9,6 +9,8 @@ export interface EmploymentRate {
   name: string;
   workingAge: number;
   employed: number;
+  /** Working-age registrations with status "Not working" (job-seekers). */
+  notWorking: number;
   /** Employed ÷ working-age registrations, as a percentage. */
   rate: number;
 }

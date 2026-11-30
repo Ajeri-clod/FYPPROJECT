@@ -44,6 +44,7 @@ const d = (name: string, workingAge: number, employed: number) => ({
   total: 0,
   workingAge,
   employed,
+  notWorking: workingAge - employed,
   rate: 0,
 });
 

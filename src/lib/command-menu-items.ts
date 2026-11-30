@@ -11,6 +11,7 @@ import {
   UserCheckIcon,
   UserFocusIcon,
   UserIcon,
+  UserListIcon,
   UsersThreeIcon,
 } from "@phosphor-icons/react";
 import type { ComponentType } from "react";
@@ -75,6 +76,13 @@ export const commandMenuGroups: CommandMenuGroupConfig[] = [
         description: "Employment rates of working-age OKU",
         icon: BriefcaseIcon,
         href: "/employment",
+      },
+      {
+        key: "jobseekers",
+        label: "OKU Job-Seekers vs Jobs",
+        description: "Real OKU job-seekers vs open postings by district",
+        icon: UserListIcon,
+        href: "/jobseekers",
       },
       {
         key: "placements",

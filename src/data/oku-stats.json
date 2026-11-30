@@ -1,7 +1,7 @@
 {
   "meta": {
     "source": "Jabatan Kebajikan Masyarakat (JKM) Selangor — OKU registrations approved 2021–2025",
-    "generatedOn": "2026-11-04",
+    "generatedOn": "2026-11-30",
     "records": 56131,
     "workingAgeDefinition": "15–64 years"
   },
@@ -307,42 +307,49 @@
         "name": "Physical",
         "workingAge": 13251,
         "employed": 3779,
+        "notWorking": 9388,
         "rate": 28.5
       },
       {
         "name": "Learning",
         "workingAge": 3785,
         "employed": 252,
+        "notWorking": 3533,
         "rate": 6.7
       },
       {
         "name": "Mental",
         "workingAge": 2530,
         "employed": 445,
+        "notWorking": 2076,
         "rate": 17.6
       },
       {
         "name": "Visual",
         "workingAge": 2432,
         "employed": 765,
+        "notWorking": 1655,
         "rate": 31.5
       },
       {
         "name": "Hearing",
         "workingAge": 1159,
         "employed": 462,
+        "notWorking": 686,
         "rate": 39.9
       },
       {
         "name": "Multiple",
         "workingAge": 869,
         "employed": 140,
+        "notWorking": 722,
         "rate": 16.1
       },
       {
         "name": "Speech",
         "workingAge": 105,
         "employed": 28,
+        "notWorking": 76,
         "rate": 26.7
       }
     ],
@@ -351,12 +358,14 @@
         "name": "Male",
         "workingAge": 15742,
         "employed": 4342,
+        "notWorking": 11303,
         "rate": 27.6
       },
       {
         "name": "Female",
         "workingAge": 8418,
         "employed": 1530,
+        "notWorking": 6850,
         "rate": 18.2
       }
     ],
@@ -365,30 +374,35 @@
         "name": "15–24",
         "workingAge": 4013,
         "employed": 154,
+        "notWorking": 3859,
         "rate": 3.8
       },
       {
         "name": "25–34",
         "workingAge": 3052,
         "employed": 881,
+        "notWorking": 2169,
         "rate": 28.9
       },
       {
         "name": "35–44",
         "workingAge": 4161,
         "employed": 1584,
+        "notWorking": 2570,
         "rate": 38.1
       },
       {
         "name": "45–54",
         "workingAge": 5797,
         "employed": 1841,
+        "notWorking": 3936,
         "rate": 31.8
       },
       {
         "name": "55–64",
         "workingAge": 7137,
         "employed": 1412,
+        "notWorking": 5619,
         "rate": 19.8
       }
     ]
@@ -679,42 +693,49 @@
           "name": "Physical",
           "workingAge": 1897,
           "employed": 633,
+          "notWorking": 1248,
           "rate": 33.4
         },
         {
           "name": "Learning",
           "workingAge": 689,
           "employed": 48,
+          "notWorking": 641,
           "rate": 7.0
         },
         {
           "name": "Mental",
           "workingAge": 500,
           "employed": 116,
+          "notWorking": 383,
           "rate": 23.2
         },
         {
           "name": "Visual",
           "workingAge": 379,
           "employed": 133,
+          "notWorking": 243,
           "rate": 35.1
         },
         {
           "name": "Multiple",
           "workingAge": 212,
           "employed": 30,
+          "notWorking": 177,
           "rate": 14.2
         },
         {
           "name": "Hearing",
           "workingAge": 197,
           "employed": 77,
+          "notWorking": 116,
           "rate": 39.1
         },
         {
           "name": "Speech",
           "workingAge": 25,
           "employed": 7,
+          "notWorking": 18,
           "rate": 28.0
         }
       ],
@@ -723,12 +744,14 @@
           "name": "Male",
           "workingAge": 2536,
           "employed": 767,
+          "notWorking": 1747,
           "rate": 30.2
         },
         {
           "name": "Female",
           "workingAge": 1363,
           "employed": 277,
+          "notWorking": 1079,
           "rate": 20.3
         }
       ],
@@ -737,30 +760,35 @@
           "name": "15–24",
           "workingAge": 736,
           "employed": 21,
+          "notWorking": 715,
           "rate": 2.9
         },
         {
           "name": "25–34",
           "workingAge": 543,
           "employed": 168,
+          "notWorking": 375,
           "rate": 30.9
         },
         {
           "name": "35–44",
           "workingAge": 665,
           "employed": 293,
+          "notWorking": 371,
           "rate": 44.1
         },
         {
           "name": "45–54",
           "workingAge": 892,
           "employed": 341,
+          "notWorking": 547,
           "rate": 38.2
         },
         {
           "name": "55–64",
           "workingAge": 1063,
           "employed": 221,
+          "notWorking": 818,
           "rate": 20.8
         }
       ]
@@ -1046,42 +1074,49 @@
           "name": "Physical",
           "workingAge": 2380,
           "employed": 711,
+          "notWorking": 1665,
           "rate": 29.9
         },
         {
           "name": "Visual",
           "workingAge": 415,
           "employed": 144,
+          "notWorking": 271,
           "rate": 34.7
         },
         {
           "name": "Learning",
           "workingAge": 398,
           "employed": 39,
+          "notWorking": 359,
           "rate": 9.8
         },
         {
           "name": "Mental",
           "workingAge": 341,
           "employed": 67,
+          "notWorking": 274,
           "rate": 19.6
         },
         {
           "name": "Hearing",
           "workingAge": 197,
           "employed": 81,
+          "notWorking": 114,
           "rate": 41.1
         },
         {
           "name": "Multiple",
           "workingAge": 139,
           "employed": 20,
+          "notWorking": 119,
           "rate": 14.4
         },
         {
           "name": "Speech",
           "workingAge": 11,
           "employed": 3,
+          "notWorking": 8,
           "rate": 27.3
         }
       ],
@@ -1090,12 +1125,14 @@
           "name": "Male",
           "workingAge": 2612,
           "employed": 800,
+          "notWorking": 1803,
           "rate": 30.6
         },
         {
           "name": "Female",
           "workingAge": 1279,
           "employed": 265,
+          "notWorking": 1011,
           "rate": 20.7
         }
       ],
@@ -1104,30 +1141,35 @@
           "name": "15–24",
           "workingAge": 453,
           "employed": 34,
+          "notWorking": 419,
           "rate": 7.5
         },
         {
           "name": "25–34",
           "workingAge": 433,
           "employed": 142,
+          "notWorking": 290,
           "rate": 32.8
         },
         {
           "name": "35–44",
           "workingAge": 664,
           "employed": 250,
+          "notWorking": 413,
           "rate": 37.7
         },
         {
           "name": "45–54",
           "workingAge": 1041,
           "employed": 354,
+          "notWorking": 683,
           "rate": 34.0
         },
         {
           "name": "55–64",
           "workingAge": 1300,
           "employed": 285,
+          "notWorking": 1009,
           "rate": 21.9
         }
       ]
@@ -1417,42 +1459,49 @@
           "name": "Physical",
           "workingAge": 1433,
           "employed": 268,
+          "notWorking": 1155,
           "rate": 18.7
         },
         {
           "name": "Learning",
           "workingAge": 521,
           "employed": 19,
+          "notWorking": 502,
           "rate": 3.6
         },
         {
           "name": "Visual",
           "workingAge": 298,
           "employed": 64,
+          "notWorking": 234,
           "rate": 21.5
         },
         {
           "name": "Mental",
           "workingAge": 221,
           "employed": 23,
+          "notWorking": 198,
           "rate": 10.4
         },
         {
           "name": "Hearing",
           "workingAge": 159,
           "employed": 41,
+          "notWorking": 118,
           "rate": 25.8
         },
         {
           "name": "Multiple",
           "workingAge": 63,
           "employed": 7,
+          "notWorking": 56,
           "rate": 11.1
         },
         {
           "name": "Speech",
           "workingAge": 10,
           "employed": 3,
+          "notWorking": 7,
           "rate": 30.0
         }
       ],
@@ -1461,12 +1510,14 @@
           "name": "Male",
           "workingAge": 1713,
           "employed": 301,
+          "notWorking": 1401,
           "rate": 17.6
         },
         {
           "name": "Female",
           "workingAge": 1005,
           "employed": 125,
+          "notWorking": 878,
           "rate": 12.4
         }
       ],
@@ -1475,30 +1526,35 @@
           "name": "15–24",
           "workingAge": 554,
           "employed": 11,
+          "notWorking": 543,
           "rate": 2.0
         },
         {
           "name": "25–34",
           "workingAge": 331,
           "employed": 63,
+          "notWorking": 268,
           "rate": 19.0
         },
         {
           "name": "35–44",
           "workingAge": 470,
           "employed": 122,
+          "notWorking": 346,
           "rate": 26.0
         },
         {
           "name": "45–54",
           "workingAge": 645,
           "employed": 141,
+          "notWorking": 503,
           "rate": 21.9
         },
         {
           "name": "55–64",
           "workingAge": 718,
           "employed": 89,
+          "notWorking": 619,
           "rate": 12.4
         }
       ]
@@ -1792,42 +1848,49 @@
           "name": "Physical",
           "workingAge": 1497,
           "employed": 404,
+          "notWorking": 1084,
           "rate": 27.0
         },
         {
           "name": "Learning",
           "workingAge": 550,
           "employed": 30,
+          "notWorking": 520,
           "rate": 5.5
         },
         {
           "name": "Visual",
           "workingAge": 327,
           "employed": 105,
+          "notWorking": 220,
           "rate": 32.1
         },
         {
           "name": "Mental",
           "workingAge": 314,
           "employed": 54,
+          "notWorking": 257,
           "rate": 17.2
         },
         {
           "name": "Hearing",
           "workingAge": 151,
           "employed": 66,
+          "notWorking": 82,
           "rate": 43.7
         },
         {
           "name": "Multiple",
           "workingAge": 112,
           "employed": 13,
+          "notWorking": 99,
           "rate": 11.6
         },
         {
           "name": "Speech",
           "workingAge": 15,
           "employed": 3,
+          "notWorking": 12,
           "rate": 20.0
         }
       ],
@@ -1836,12 +1899,14 @@
           "name": "Male",
           "workingAge": 1889,
           "employed": 483,
+          "notWorking": 1396,
           "rate": 25.6
         },
         {
           "name": "Female",
           "workingAge": 1077,
           "employed": 192,
+          "notWorking": 878,
           "rate": 17.8
         }
       ],
@@ -1850,30 +1915,35 @@
           "name": "15–24",
           "workingAge": 586,
           "employed": 14,
+          "notWorking": 572,
           "rate": 2.4
         },
         {
           "name": "25–34",
           "workingAge": 340,
           "employed": 85,
+          "notWorking": 255,
           "rate": 25.0
         },
         {
           "name": "35–44",
           "workingAge": 522,
           "employed": 192,
+          "notWorking": 330,
           "rate": 36.8
         },
         {
           "name": "45–54",
           "workingAge": 663,
           "employed": 215,
+          "notWorking": 448,
           "rate": 32.4
         },
         {
           "name": "55–64",
           "workingAge": 855,
           "employed": 169,
+          "notWorking": 669,
           "rate": 19.8
         }
       ]
@@ -2163,42 +2233,49 @@
           "name": "Physical",
           "workingAge": 1687,
           "employed": 512,
+          "notWorking": 1166,
           "rate": 30.3
         },
         {
           "name": "Learning",
           "workingAge": 498,
           "employed": 41,
+          "notWorking": 457,
           "rate": 8.2
         },
         {
           "name": "Mental",
           "workingAge": 292,
           "employed": 47,
+          "notWorking": 244,
           "rate": 16.1
         },
         {
           "name": "Visual",
           "workingAge": 286,
           "employed": 85,
+          "notWorking": 201,
           "rate": 29.7
         },
         {
           "name": "Hearing",
           "workingAge": 166,
           "employed": 80,
+          "notWorking": 86,
           "rate": 48.2
         },
         {
           "name": "Multiple",
           "workingAge": 109,
           "employed": 25,
+          "notWorking": 84,
           "rate": 22.9
         },
         {
           "name": "Speech",
           "workingAge": 9,
           "employed": 1,
+          "notWorking": 8,
           "rate": 11.1
         }
       ],
@@ -2207,12 +2284,14 @@
           "name": "Male",
           "workingAge": 1927,
           "employed": 541,
+          "notWorking": 1379,
           "rate": 28.1
         },
         {
           "name": "Female",
           "workingAge": 1121,
           "employed": 250,
+          "notWorking": 867,
           "rate": 22.3
         }
       ],
@@ -2221,30 +2300,35 @@
           "name": "15–24",
           "workingAge": 450,
           "employed": 14,
+          "notWorking": 436,
           "rate": 3.1
         },
         {
           "name": "25–34",
           "workingAge": 350,
           "employed": 100,
+          "notWorking": 250,
           "rate": 28.6
         },
         {
           "name": "35–44",
           "workingAge": 501,
           "employed": 218,
+          "notWorking": 282,
           "rate": 43.5
         },
         {
           "name": "45–54",
           "workingAge": 731,
           "employed": 237,
+          "notWorking": 491,
           "rate": 32.4
         },
         {
           "name": "55–64",
           "workingAge": 1016,
           "employed": 222,
+          "notWorking": 787,
           "rate": 21.9
         }
       ]
@@ -2526,42 +2610,49 @@
           "name": "Physical",
           "workingAge": 1065,
           "employed": 236,
+          "notWorking": 828,
           "rate": 22.2
         },
         {
           "name": "Learning",
           "workingAge": 323,
           "employed": 18,
+          "notWorking": 305,
           "rate": 5.6
         },
         {
           "name": "Mental",
           "workingAge": 287,
           "employed": 24,
+          "notWorking": 263,
           "rate": 8.4
         },
         {
           "name": "Visual",
           "workingAge": 162,
           "employed": 47,
+          "notWorking": 115,
           "rate": 29.0
         },
         {
           "name": "Hearing",
           "workingAge": 84,
           "employed": 33,
+          "notWorking": 51,
           "rate": 39.3
         },
         {
           "name": "Multiple",
           "workingAge": 75,
           "employed": 14,
+          "notWorking": 61,
           "rate": 18.7
         },
         {
           "name": "Speech",
           "workingAge": 7,
           "employed": 2,
+          "notWorking": 5,
           "rate": 28.6
         }
       ],
@@ -2570,12 +2661,14 @@
           "name": "Male",
           "workingAge": 1327,
           "employed": 281,
+          "notWorking": 1045,
           "rate": 21.2
         },
         {
           "name": "Female",
           "workingAge": 676,
           "employed": 93,
+          "notWorking": 583,
           "rate": 13.8
         }
       ],
@@ -2584,30 +2677,35 @@
           "name": "15–24",
           "workingAge": 316,
           "employed": 6,
+          "notWorking": 310,
           "rate": 1.9
         },
         {
           "name": "25–34",
           "workingAge": 251,
           "employed": 64,
+          "notWorking": 187,
           "rate": 25.5
         },
         {
           "name": "35–44",
           "workingAge": 359,
           "employed": 108,
+          "notWorking": 251,
           "rate": 30.1
         },
         {
           "name": "45–54",
           "workingAge": 503,
           "employed": 126,
+          "notWorking": 377,
           "rate": 25.0
         },
         {
           "name": "55–64",
           "workingAge": 574,
           "employed": 70,
+          "notWorking": 503,
           "rate": 12.2
         }
       ]
@@ -2897,42 +2995,49 @@
           "name": "Physical",
           "workingAge": 890,
           "employed": 256,
+          "notWorking": 623,
           "rate": 28.8
         },
         {
           "name": "Learning",
           "workingAge": 163,
           "employed": 6,
+          "notWorking": 157,
           "rate": 3.7
         },
         {
           "name": "Mental",
           "workingAge": 152,
           "employed": 23,
+          "notWorking": 128,
           "rate": 15.1
         },
         {
           "name": "Visual",
           "workingAge": 129,
           "employed": 37,
+          "notWorking": 90,
           "rate": 28.7
         },
         {
           "name": "Hearing",
           "workingAge": 52,
           "employed": 20,
+          "notWorking": 32,
           "rate": 38.5
         },
         {
           "name": "Multiple",
           "workingAge": 46,
           "employed": 13,
+          "notWorking": 33,
           "rate": 28.3
         },
         {
           "name": "Speech",
           "workingAge": 3,
           "employed": 1,
+          "notWorking": 2,
           "rate": 33.3
         }
       ],
@@ -2941,12 +3046,14 @@
           "name": "Male",
           "workingAge": 952,
           "employed": 270,
+          "notWorking": 673,
           "rate": 28.4
         },
         {
           "name": "Female",
           "workingAge": 485,
           "employed": 86,
+          "notWorking": 394,
           "rate": 17.7
         }
       ],
@@ -2955,30 +3062,35 @@
           "name": "15–24",
           "workingAge": 227,
           "employed": 11,
+          "notWorking": 216,
           "rate": 4.8
         },
         {
           "name": "25–34",
           "workingAge": 195,
           "employed": 60,
+          "notWorking": 135,
           "rate": 30.8
         },
         {
           "name": "35–44",
           "workingAge": 238,
           "employed": 90,
+          "notWorking": 147,
           "rate": 37.8
         },
         {
           "name": "45–54",
           "workingAge": 344,
           "employed": 96,
+          "notWorking": 244,
           "rate": 27.9
         },
         {
           "name": "55–64",
           "workingAge": 433,
           "employed": 99,
+          "notWorking": 325,
           "rate": 22.9
         }
       ]
@@ -3268,42 +3380,49 @@
           "name": "Physical",
           "workingAge": 808,
           "employed": 269,
+          "notWorking": 529,
           "rate": 33.3
         },
         {
           "name": "Learning",
           "workingAge": 206,
           "employed": 8,
+          "notWorking": 198,
           "rate": 3.9
         },
         {
           "name": "Visual",
           "workingAge": 135,
           "employed": 47,
+          "notWorking": 84,
           "rate": 34.8
         },
         {
           "name": "Mental",
           "workingAge": 122,
           "employed": 26,
+          "notWorking": 95,
           "rate": 21.3
         },
         {
           "name": "Hearing",
           "workingAge": 55,
           "employed": 20,
+          "notWorking": 35,
           "rate": 36.4
         },
         {
           "name": "Multiple",
           "workingAge": 26,
           "employed": 4,
+          "notWorking": 21,
           "rate": 15.4
         },
         {
           "name": "Speech",
           "workingAge": 10,
           "employed": 5,
+          "notWorking": 5,
           "rate": 50.0
         }
       ],
@@ -3312,12 +3431,14 @@
           "name": "Male",
           "workingAge": 900,
           "employed": 293,
+          "notWorking": 595,
           "rate": 32.6
         },
         {
           "name": "Female",
           "workingAge": 462,
           "employed": 86,
+          "notWorking": 372,
           "rate": 18.6
         }
       ],
@@ -3326,30 +3447,35 @@
           "name": "15–24",
           "workingAge": 227,
           "employed": 15,
+          "notWorking": 212,
           "rate": 6.6
         },
         {
           "name": "25–34",
           "workingAge": 178,
           "employed": 61,
+          "notWorking": 117,
           "rate": 34.3
         },
         {
           "name": "35–44",
           "workingAge": 227,
           "employed": 107,
+          "notWorking": 119,
           "rate": 47.1
         },
         {
           "name": "45–54",
           "workingAge": 338,
           "employed": 110,
+          "notWorking": 226,
           "rate": 32.5
         },
         {
           "name": "55–64",
           "workingAge": 392,
           "employed": 86,
+          "notWorking": 293,
           "rate": 21.9
         }
       ]
@@ -3639,42 +3765,49 @@
           "name": "Physical",
           "workingAge": 743,
           "employed": 257,
+          "notWorking": 481,
           "rate": 34.6
         },
         {
           "name": "Learning",
           "workingAge": 151,
           "employed": 8,
+          "notWorking": 143,
           "rate": 5.3
         },
         {
           "name": "Visual",
           "workingAge": 142,
           "employed": 58,
+          "notWorking": 83,
           "rate": 40.8
         },
         {
           "name": "Mental",
           "workingAge": 127,
           "employed": 24,
+          "notWorking": 101,
           "rate": 18.9
         },
         {
           "name": "Multiple",
           "workingAge": 42,
           "employed": 5,
+          "notWorking": 36,
           "rate": 11.9
         },
         {
           "name": "Hearing",
           "workingAge": 39,
           "employed": 17,
+          "notWorking": 21,
           "rate": 43.6
         },
         {
           "name": "Speech",
           "workingAge": 4,
           "employed": 1,
+          "notWorking": 3,
           "rate": 25.0
         }
       ],
@@ -3683,12 +3816,14 @@
           "name": "Male",
           "workingAge": 818,
           "employed": 291,
+          "notWorking": 518,
           "rate": 35.6
         },
         {
           "name": "Female",
           "workingAge": 431,
           "employed": 79,
+          "notWorking": 350,
           "rate": 18.3
         }
       ],
@@ -3697,30 +3832,35 @@
           "name": "15–24",
           "workingAge": 178,
           "employed": 16,
+          "notWorking": 162,
           "rate": 9.0
         },
         {
           "name": "25–34",
           "workingAge": 176,
           "employed": 59,
+          "notWorking": 117,
           "rate": 33.5
         },
         {
           "name": "35–44",
           "workingAge": 228,
           "employed": 87,
+          "notWorking": 141,
           "rate": 38.2
         },
         {
           "name": "45–54",
           "workingAge": 289,
           "employed": 112,
+          "notWorking": 175,
           "rate": 38.8
         },
         {
           "name": "55–64",
           "workingAge": 378,
           "employed": 96,
+          "notWorking": 273,
           "rate": 25.4
         }
       ]
@@ -4006,42 +4146,49 @@
           "name": "Physical",
           "workingAge": 465,
           "employed": 134,
+          "notWorking": 328,
           "rate": 28.8
         },
         {
           "name": "Learning",
           "workingAge": 120,
           "employed": 7,
+          "notWorking": 113,
           "rate": 5.8
         },
         {
           "name": "Visual",
           "workingAge": 97,
           "employed": 29,
+          "notWorking": 68,
           "rate": 29.9
         },
         {
           "name": "Mental",
           "workingAge": 74,
           "employed": 18,
+          "notWorking": 56,
           "rate": 24.3
         },
         {
           "name": "Hearing",
           "workingAge": 37,
           "employed": 17,
+          "notWorking": 19,
           "rate": 45.9
         },
         {
           "name": "Multiple",
           "workingAge": 23,
           "employed": 5,
+          "notWorking": 18,
           "rate": 21.7
         },
         {
           "name": "Speech",
           "workingAge": 4,
           "employed": 0,
+          "notWorking": 3,
           "rate": 0.0
         }
       ],
@@ -4050,12 +4197,14 @@
           "name": "Male",
           "workingAge": 546,
           "employed": 163,
+          "notWorking": 380,
           "rate": 29.9
         },
         {
           "name": "Female",
           "workingAge": 275,
           "employed": 47,
+          "notWorking": 226,
           "rate": 17.1
         }
       ],
@@ -4064,30 +4213,35 @@
           "name": "15–24",
           "workingAge": 145,
           "employed": 5,
+          "notWorking": 140,
           "rate": 3.4
         },
         {
           "name": "25–34",
           "workingAge": 116,
           "employed": 30,
+          "notWorking": 86,
           "rate": 25.9
         },
         {
           "name": "35–44",
           "workingAge": 150,
           "employed": 68,
+          "notWorking": 82,
           "rate": 45.3
         },
         {
           "name": "45–54",
           "workingAge": 196,
           "employed": 69,
+          "notWorking": 127,
           "rate": 35.2
         },
         {
           "name": "55–64",
           "workingAge": 214,
           "employed": 38,
+          "notWorking": 171,
           "rate": 17.8
         }
       ]
@@ -4373,42 +4527,49 @@
           "name": "Physical",
           "workingAge": 386,
           "employed": 99,
+          "notWorking": 281,
           "rate": 25.6
         },
         {
           "name": "Learning",
           "workingAge": 166,
           "employed": 28,
+          "notWorking": 138,
           "rate": 16.9
         },
         {
           "name": "Mental",
           "workingAge": 100,
           "employed": 23,
+          "notWorking": 77,
           "rate": 23.0
         },
         {
           "name": "Visual",
           "workingAge": 62,
           "employed": 16,
+          "notWorking": 46,
           "rate": 25.8
         },
         {
           "name": "Multiple",
           "workingAge": 22,
           "employed": 4,
+          "notWorking": 18,
           "rate": 18.2
         },
         {
           "name": "Hearing",
           "workingAge": 22,
           "employed": 10,
+          "notWorking": 12,
           "rate": 45.5
         },
         {
           "name": "Speech",
           "workingAge": 7,
           "employed": 2,
+          "notWorking": 5,
           "rate": 28.6
         }
       ],
@@ -4417,12 +4578,14 @@
           "name": "Male",
           "workingAge": 522,
           "employed": 152,
+          "notWorking": 366,
           "rate": 29.1
         },
         {
           "name": "Female",
           "workingAge": 244,
           "employed": 30,
+          "notWorking": 212,
           "rate": 12.3
         }
       ],
@@ -4431,30 +4594,35 @@
           "name": "15–24",
           "workingAge": 141,
           "employed": 7,
+          "notWorking": 134,
           "rate": 5.0
         },
         {
           "name": "25–34",
           "workingAge": 139,
           "employed": 49,
+          "notWorking": 89,
           "rate": 35.3
         },
         {
           "name": "35–44",
           "workingAge": 137,
           "employed": 49,
+          "notWorking": 88,
           "rate": 35.8
         },
         {
           "name": "45–54",
           "workingAge": 155,
           "employed": 40,
+          "notWorking": 115,
           "rate": 25.8
         },
         {
           "name": "55–64",
           "workingAge": 194,
           "employed": 37,
+          "notWorking": 152,
           "rate": 19.1
         }
       ]
@@ -4466,6 +4634,7 @@
       "total": 9650,
       "workingAge": 3899,
       "employed": 1044,
+      "notWorking": 2826,
       "rate": 26.8
     },
     {
@@ -4473,6 +4642,7 @@
       "total": 7824,
       "workingAge": 3891,
       "employed": 1065,
+      "notWorking": 2814,
       "rate": 27.4
     },
     {
@@ -4480,6 +4650,7 @@
       "total": 7804,
       "workingAge": 2718,
       "employed": 426,
+      "notWorking": 2279,
       "rate": 15.7
     },
     {
@@ -4487,6 +4658,7 @@
       "total": 7371,
       "workingAge": 2966,
       "employed": 675,
+      "notWorking": 2274,
       "rate": 22.8
     },
     {
@@ -4494,6 +4666,7 @@
       "total": 6704,
       "workingAge": 3048,
       "employed": 791,
+      "notWorking": 2246,
       "rate": 26.0
     },
     {
@@ -4501,6 +4674,7 @@
       "total": 4641,
       "workingAge": 2003,
       "employed": 374,
+      "notWorking": 1628,
       "rate": 18.7
     },
     {
@@ -4508,6 +4682,7 @@
       "total": 3079,
       "workingAge": 1437,
       "employed": 356,
+      "notWorking": 1067,
       "rate": 24.8
     },
     {
@@ -4515,6 +4690,7 @@
       "total": 2703,
       "workingAge": 1362,
       "employed": 379,
+      "notWorking": 967,
       "rate": 27.8
     },
     {
@@ -4522,6 +4698,7 @@
       "total": 2640,
       "workingAge": 1249,
       "employed": 370,
+      "notWorking": 868,
       "rate": 29.6
     },
     {
@@ -4529,6 +4706,7 @@
       "total": 2106,
       "workingAge": 821,
       "employed": 210,
+      "notWorking": 606,
       "rate": 25.6
     },
     {
@@ -4536,6 +4714,7 @@
       "total": 1609,
       "workingAge": 766,
       "employed": 182,
+      "notWorking": 578,
       "rate": 23.8
     }
   ]

@@ -11,6 +11,7 @@ import {
   PuzzlePieceIcon,
   UserCheckIcon,
   UserFocusIcon,
+  UserListIcon,
   UsersThreeIcon,
 } from "@phosphor-icons/react";
 
@@ -41,6 +42,11 @@ export const mainMenuItems: MenuGroup[] = [
         label: "Employment Statistics",
         href: "/employment",
         icon: BriefcaseIcon,
+      },
+      {
+        label: "OKU Job-Seekers vs Jobs",
+        href: "/jobseekers",
+        icon: UserListIcon,
       },
       {
         label: "OKU Job Placements",
