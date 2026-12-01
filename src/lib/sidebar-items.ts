@@ -10,9 +10,6 @@ import {
   MagicWandIcon,
   PuzzlePieceIcon,
   UserCheckIcon,
-  UserFocusIcon,
-  UserListIcon,
-  UsersThreeIcon,
 } from "@phosphor-icons/react";
 
 export interface MenuItem {
@@ -44,11 +41,6 @@ export const mainMenuItems: MenuGroup[] = [
         icon: BriefcaseIcon,
       },
       {
-        label: "OKU Job-Seekers vs Jobs",
-        href: "/jobseekers",
-        icon: UserListIcon,
-      },
-      {
         label: "OKU Job Placements",
         href: "/placements",
         icon: UserCheckIcon,
@@ -69,12 +61,6 @@ export const mainMenuItems: MenuGroup[] = [
   {
     groupLabel: "Matching",
     items: [
-      {
-        label: "Find Candidates",
-        href: "/candidates",
-        icon: UsersThreeIcon,
-      },
-      { label: "My Job Matches", href: "/my-matches", icon: UserFocusIcon },
       {
         label: "Job Recommendations",
         href: "/recommendations",

@@ -95,10 +95,7 @@ def rate_table(df: pd.DataFrame, col: str, order: list[str] | None = None) -> li
         grp = wa[wa[col] == k]
         n = len(grp)
         emp = int(grp["employed"].sum())
-        # "Not working" status = working-age OKU job-seekers (excludes retirees).
-        idle = int((grp["employment"] == "Not working").sum())
-        out.append({"name": k, "workingAge": n, "employed": emp, "notWorking": idle,
-                    "rate": round(emp / n * 100, 1) if n else 0})
+        out.append({"name": k, "workingAge": n, "employed": emp, "rate": round(emp / n * 100, 1) if n else 0})
     return out
 
 

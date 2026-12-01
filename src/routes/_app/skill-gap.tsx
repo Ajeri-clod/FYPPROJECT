@@ -24,10 +24,9 @@ import {
 import { allJobsQuery } from "@/features/jobs/queries";
 import { CandidateSelect } from "@/features/matching/CandidateSelect";
 import {
-  candidates,
-  usingRealCandidates,
-} from "@/features/matching/candidate-pool";
-import { candidateText } from "@/features/matching/candidates";
+  candidateText,
+  sampleCandidates,
+} from "@/features/matching/candidates";
 import { jobText } from "@/features/matching/evaluation";
 import {
   candidateSkillGap,
@@ -37,7 +36,7 @@ import { rankBySimilarity } from "@/features/matching/tfidf";
 import { formatPercent } from "@/lib/oku-format";
 
 const searchSchema = z.object({
-  candidate: z.string().optional().default(candidates[0].id),
+  candidate: z.string().optional().default(sampleCandidates[0].id),
 });
 
 export const Route = createFileRoute("/_app/skill-gap")({
@@ -57,7 +56,7 @@ function SkillGapPage() {
     () =>
       skillGapTable(
         open.map((j) => j.skills),
-        candidates.map((c) => c.skills),
+        sampleCandidates.map((c) => c.skills),
       ),
     [open],
   );
@@ -69,7 +68,7 @@ function SkillGapPage() {
   }));
 
   const candidate =
-    candidates.find((c) => c.id === candidateId) ?? candidates[0];
+    sampleCandidates.find((c) => c.id === candidateId) ?? sampleCandidates[0];
   const personal = useMemo(() => {
     const top = rankBySimilarity(
       candidateText(candidate),
@@ -103,11 +102,7 @@ function SkillGapPage() {
       <PageHeader
         title="Skill-Gap Analytics"
         description="Where job-seekers' skills fall short of what employers ask for, across Selangor and for each individual."
-        actions={
-          usingRealCandidates ? null : (
-            <SampleDataBadge label="Sample job-seekers" />
-          )
-        }
+        actions={<SampleDataBadge label="Sample job-seekers" />}
       />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -239,10 +234,7 @@ function SkillGapPage() {
 
       <SourceNote>
         Demand = share of open postings listing the skill. Supply = share of
-        job-seeker profiles listing it.{" "}
-        {usingRealCandidates
-          ? "Job-seekers are the real OKU profiles loaded on this computer."
-          : "Job-seekers are synthetic sample profiles."}
+        job-seeker profiles listing it. Both currently use sample data.
       </SourceNote>
     </div>
   );

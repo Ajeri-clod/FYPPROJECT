@@ -16,7 +16,7 @@ import type { CandidateGap } from "./skill-gap";
  * One recommended job: rank, match score, and which required skills the
  * job-seeker already has (✓) or still needs. Rank 1 is emphasised as the
  * "Best match" — unless its score is weak, when it is only the "Top result".
- * Shared by Job Recommendations and My Job Matches.
+ * Used by Job Recommendations.
  */
 export function JobMatchCard({
   job,

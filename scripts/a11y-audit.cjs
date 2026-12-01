@@ -18,14 +18,11 @@ const PAGES = [
   "/",
   "/profiles",
   "/employment",
-  "/jobseekers",
   "/placements",
   "/labour-market",
   "/jobs",
   "/recommendations",
   "/skill-gap",
-  "/candidates",
-  "/my-matches",
   "/settings",
 ];
 const AXE = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");

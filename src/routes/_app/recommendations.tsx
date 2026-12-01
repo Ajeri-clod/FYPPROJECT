@@ -24,10 +24,9 @@ import {
   CUSTOM_PROFILE,
 } from "@/features/matching/CandidateSelect";
 import {
-  candidates,
-  usingRealCandidates,
-} from "@/features/matching/candidate-pool";
-import { candidateText } from "@/features/matching/candidates";
+  candidateText,
+  sampleCandidates,
+} from "@/features/matching/candidates";
 import { jobText } from "@/features/matching/evaluation";
 import { JobMatchCard } from "@/features/matching/JobMatchCard";
 import { candidateSkillGap } from "@/features/matching/skill-gap";
@@ -35,7 +34,7 @@ import { rankBySimilarity } from "@/features/matching/tfidf";
 import { formatPercent } from "@/lib/oku-format";
 
 const searchSchema = z.object({
-  candidate: z.string().optional().default(candidates[0].id),
+  candidate: z.string().optional().default(sampleCandidates[0].id),
   nearby: z.boolean().optional().default(false),
 });
 
@@ -57,7 +56,7 @@ function RecommendationsPage() {
 
   const isCustom = candidateId === CUSTOM_PROFILE;
   const candidate =
-    candidates.find((c) => c.id === candidateId) ?? candidates[0];
+    sampleCandidates.find((c) => c.id === candidateId) ?? sampleCandidates[0];
   const profileSkills = isCustom ? customSkills : candidate.skills;
   const profileText = isCustom ? customSkills : candidateText(candidate);
 
@@ -84,11 +83,7 @@ function RecommendationsPage() {
       <PageHeader
         title="Job Recommendations"
         description="Open vacancies ranked by how closely their requirements match a job-seeker's skills (TF-IDF + cosine similarity)."
-        actions={
-          usingRealCandidates ? null : (
-            <SampleDataBadge label="Sample job-seekers" />
-          )
-        }
+        actions={<SampleDataBadge label="Sample job-seekers" />}
       />
 
       <div className="grid gap-4 lg:grid-cols-3">
@@ -228,10 +223,8 @@ function RecommendationsPage() {
         Match strength: Strong ≥ 40%, Fair 20–39%, Weak below 20% text match.
         Content-Based Filtering: profile and job texts → TF-IDF vectors → cosine
         similarity, ranked high to low. ✓ marks required skills the job-seeker
-        already has.{" "}
-        {usingRealCandidates
-          ? "Job-seekers are the real OKU profiles loaded on this computer."
-          : "Job-seeker profiles are synthetic samples until real profiles are loaded."}
+        already has. Job-seeker profiles are synthetic samples until real
+        profiles are collected.
       </SourceNote>
     </div>
   );
