@@ -22,6 +22,7 @@ const PAGES = [
   "/labour-market",
   "/jobs",
   "/recommendations",
+  "/keyword-matching",
   "/skill-gap",
   "/settings",
 ];

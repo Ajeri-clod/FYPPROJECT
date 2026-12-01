@@ -8,15 +8,34 @@
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import publishedJobs from "../src/data/jobs-published.json";
 import { demoJobs } from "../src/features/jobs/demo-data";
+import { tiedForFirst } from "../src/features/matching/baseline";
 import { sampleCandidates } from "../src/features/matching/candidates";
 import {
   CANDIDATE_FAMILIES,
   evaluateRecommender,
+  keywordRanker,
+  tfidfRanker,
 } from "../src/features/matching/evaluation";
 
 const K = 5;
 const r = evaluateRecommender(demoJobs, sampleCandidates, K);
+// Baseline without CBF/TF-IDF: plain keyword (exact skill) matching.
+const b = evaluateRecommender(demoJobs, sampleCandidates, K, keywordRanker);
+
+// On the real scraped postings there are no labels, so compare how well each
+// method separates jobs: how many results share first place (1 = clear winner).
+const realOpen = (publishedJobs as unknown as typeof demoJobs).filter(
+  (j) => j.status === "open",
+);
+const avgTies = (rank: typeof tfidfRanker) =>
+  sampleCandidates.reduce(
+    (n, c) =>
+      n +
+      tiedForFirst(rank(c, realOpen).map((x) => Math.round(x.score * 1000))),
+    0,
+  ) / sampleCandidates.length;
 const pct = (x: number) => `${(x * 100).toFixed(1)}%`;
 
 const summary = {
@@ -31,6 +50,19 @@ const summary = {
   meanReciprocalRank: r.meanReciprocalRank,
   randomPrecisionAtK: r.meanRandomPrecision,
   candidatesEvaluated: r.candidatesEvaluated,
+  baseline: {
+    method:
+      "Keyword matching (count of exactly matching skills), no CBF/TF-IDF",
+    precisionAtK: b.meanPrecisionAtK,
+    rPrecisionAtK: b.meanRPrecisionAtK,
+    hitRateAt1: b.hitRateAt1,
+    meanReciprocalRank: b.meanReciprocalRank,
+  },
+  tiesOnRealPostings: {
+    postings: realOpen.length,
+    tfidf: Math.round(avgTies(tfidfRanker) * 10) / 10,
+    keyword: Math.round(avgTies(keywordRanker) * 10) / 10,
+  },
   candidatesSkipped: r.candidatesSkipped,
 };
 writeFileSync(
@@ -76,6 +108,20 @@ baseline. It reaches ${pct(r.meanPrecisionAtK / r.meanBestPossiblePrecision)} of
 possible value: many job-seekers have only one or two suitable jobs among the
 ${r.jobsEvaluated} open postings, which caps Precision@${K} for them regardless of
 the model.
+
+## Comparison with a baseline without CBF / TF-IDF
+
+The baseline ranks jobs by how many of their listed skills appear word for word
+in the job-seeker's skills. It ignores the job title, description, education
+and experience, and treats every skill as equally important.
+
+| Metric | CBF (TF-IDF + cosine) | Keyword matching | Random |
+|---|---|---|---|
+| Precision@${K} | **${pct(r.meanPrecisionAtK)}** | ${pct(b.meanPrecisionAtK)} | ${pct(r.meanRandomPrecision)} |
+| R-Precision@${K} | **${pct(r.meanRPrecisionAtK)}** | ${pct(b.meanRPrecisionAtK)} | |
+| Hit@1 | **${pct(r.hitRateAt1)}** | ${pct(b.hitRateAt1)} | |
+| MRR | **${r.meanReciprocalRank.toFixed(3)}** | ${b.meanReciprocalRank.toFixed(3)} | |
+| Jobs tied for first place on the ${realOpen.length} real postings (average) | **${summary.tiesOnRealPostings.tfidf}** | ${summary.tiesOnRealPostings.keyword} | |
 
 ## Per job-seeker
 

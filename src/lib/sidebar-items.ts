@@ -7,6 +7,7 @@ import {
   GearIcon,
   IdentificationCardIcon,
   ListChecksIcon,
+  ListMagnifyingGlassIcon,
   MagicWandIcon,
   PuzzlePieceIcon,
   UserCheckIcon,
@@ -65,6 +66,11 @@ export const mainMenuItems: MenuGroup[] = [
         label: "Job Recommendations",
         href: "/recommendations",
         icon: MagicWandIcon,
+      },
+      {
+        label: "Keyword Matching (Baseline)",
+        href: "/keyword-matching",
+        icon: ListMagnifyingGlassIcon,
       },
       {
         label: "Skill-Gap Analytics",

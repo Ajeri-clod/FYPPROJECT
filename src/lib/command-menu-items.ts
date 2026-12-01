@@ -4,6 +4,7 @@ import {
   GaugeIcon,
   IdentificationCardIcon,
   ListChecksIcon,
+  ListMagnifyingGlassIcon,
   MagicWandIcon,
   MoonIcon,
   PuzzlePieceIcon,
@@ -87,6 +88,13 @@ export const commandMenuGroups: CommandMenuGroupConfig[] = [
         description: "TF-IDF job matching for a job-seeker",
         icon: MagicWandIcon,
         href: "/recommendations",
+      },
+      {
+        key: "keyword-matching",
+        label: "Keyword Matching (Baseline)",
+        description: "Recommendations without CBF / TF-IDF, for comparison",
+        icon: ListMagnifyingGlassIcon,
+        href: "/keyword-matching",
       },
       {
         key: "skill-gap",

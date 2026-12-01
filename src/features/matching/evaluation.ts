@@ -20,6 +20,7 @@
  * which is low for job-seekers with only one or two suitable jobs.
  */
 import type { Job } from "@/db/schema";
+import { rankByKeywordOverlap } from "./baseline";
 import { type Candidate, candidateText } from "./candidates";
 import { rankBySimilarity } from "./tfidf";
 
@@ -129,10 +130,33 @@ export interface EvaluationReport {
 const mean = (xs: number[]) =>
   xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0;
 
+type EvalJob = Pick<Job, "id" | "title" | "skills" | "description" | "status">;
+
+/** Orders jobs for one job-seeker, best first, with each job's score. */
+export type Ranker = (
+  candidate: Candidate,
+  jobs: EvalJob[],
+) => { job: EvalJob; score: number }[];
+
+/** The dashboard model: Content-Based Filtering with TF-IDF + cosine similarity. */
+export const tfidfRanker: Ranker = (c, jobs) =>
+  rankBySimilarity(
+    candidateText(c),
+    jobs.map((job) => ({ id: job.id, text: jobText(job), job })),
+  ).map((r) => ({ job: r.item.job, score: r.score }));
+
+/** Baseline without CBF/TF-IDF: count of exactly matching listed skills. */
+export const keywordRanker: Ranker = (c, jobs) =>
+  rankByKeywordOverlap(c.skills, jobs).map((r) => ({
+    job: r.item,
+    score: r.score,
+  }));
+
 export function evaluateRecommender(
-  jobs: Pick<Job, "id" | "title" | "skills" | "description" | "status">[],
+  jobs: EvalJob[],
   candidates: Candidate[],
   k = 5,
+  rank: Ranker = tfidfRanker,
 ): EvaluationReport {
   const open = jobs.filter((j) => j.status === "open" && JOB_FAMILY[j.title]);
   const perCandidate: CandidateResult[] = [];
@@ -146,17 +170,14 @@ export function evaluateRecommender(
       skipped.push(c.id); // no suitable open job exists, so precision is undefined
       continue;
     }
-    const ranked = rankBySimilarity(
-      candidateText(c),
-      open.map((job) => ({ id: job.id, text: jobText(job), job })),
-    );
+    const ranked = rank(c, open);
     const top = ranked.slice(0, k).map((r) => ({
-      title: r.item.job.title,
+      title: r.job.title,
       score: Math.round(r.score * 1000) / 1000,
-      relevant: isRelevant(r.item.job.title),
+      relevant: isRelevant(r.job.title),
     }));
     const hits = top.filter((t) => t.relevant).length;
-    const firstHit = ranked.findIndex((r) => isRelevant(r.item.job.title));
+    const firstHit = ranked.findIndex((r) => isRelevant(r.job.title));
     perCandidate.push({
       candidateId: c.id,
       relevantOpen,
