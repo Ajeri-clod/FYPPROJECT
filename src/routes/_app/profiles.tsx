@@ -1,5 +1,5 @@
 import {
-  BabyIcon,
+  CityIcon,
   GenderIntersexIcon,
   PuzzlePieceIcon,
   UsersThreeIcon,
@@ -8,52 +8,63 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 import { BarChart, ChartCard, PieChart, StatCard } from "@/components/charts";
-import { DistrictSelect } from "@/components/oku/DistrictSelect";
 import { PageHeader } from "@/components/oku/PageHeader";
 import { RankedBars } from "@/components/oku/RankedBars";
 import { SourceNote } from "@/components/oku/SourceNote";
-import {
-  okuAggregateQuery,
-  okuOverviewQuery,
-} from "@/features/oku-stats/queries";
+import { YearSelect } from "@/components/oku/YearSelect";
+import { okuOverviewQuery } from "@/features/oku-stats/queries";
 import { formatNumber, formatPercent, percentOf } from "@/lib/oku-format";
 
 const searchSchema = z.object({
-  district: z.string().optional().default(""),
+  // 0 = the latest report year.
+  year: z.coerce.number().int().optional().default(0),
 });
 
 export const Route = createFileRoute("/_app/profiles")({
   validateSearch: searchSchema,
-  loaderDeps: ({ search }) => ({ district: search.district }),
-  loader: ({ context, deps }) =>
-    Promise.all([
-      context.queryClient.ensureQueryData(okuOverviewQuery()),
-      context.queryClient.ensureQueryData(okuAggregateQuery(deps.district)),
-    ]),
+  loader: ({ context }) =>
+    context.queryClient.ensureQueryData(okuOverviewQuery()),
   component: ProfilesPage,
 });
 
 function ProfilesPage() {
-  const { district } = Route.useSearch();
+  const search = Route.useSearch();
   const navigate = Route.useNavigate();
-  const { data: overview } = useSuspenseQuery(okuOverviewQuery());
-  const { data: agg } = useSuspenseQuery(okuAggregateQuery(district));
+  const { data } = useSuspenseQuery(okuOverviewQuery());
+  const { years, policy, meta } = data;
 
-  const female = agg.gender.find((g) => g.name === "Female")?.count ?? 0;
-  const children = agg.ageBands.find((b) => b.name === "0–14")?.count ?? 0;
-  const topCategory = agg.category[0];
-  const where = district || "Selangor";
+  const row =
+    years.find((y) => y.year === search.year) ?? years[years.length - 1];
+  const reg = row.registered;
+  const categories = [...reg.byCategory].sort((a, b) => b.total - a.total);
+  const top = categories[0];
+  const gender = [
+    { name: "Male", count: reg.male },
+    { name: "Female", count: reg.female },
+  ];
+
+  const notActiveShare = row.notActive
+    ? categories.map((c) => {
+        const gone =
+          row.notActive?.byCategory.find((n) => n.name === c.name)?.total ?? 0;
+        return {
+          label: c.name,
+          value: percentOf(gone, c.total),
+          caption: `${formatNumber(gone)} of ${formatNumber(c.total)}`,
+        };
+      })
+    : null;
 
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
         title="OKU Profiles"
-        description={`Who is registered as OKU in ${where}: disability categories, age, gender and household background.`}
+        description={`Who is registered as OKU in Selangor (JKM report ${row.year}): disability category, sex and district.`}
         actions={
-          <DistrictSelect
-            districts={overview.districts}
-            value={district}
-            onChange={(d) => navigate({ search: { district: d } })}
+          <YearSelect
+            years={years.map((y) => y.year)}
+            value={row.year}
+            onChange={(year) => navigate({ search: { year } })}
           />
         }
       />
@@ -61,103 +72,104 @@ function ProfilesPage() {
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           label="Registered OKU"
-          value={formatNumber(agg.total)}
+          value={formatNumber(reg.total)}
           icon={UsersThreeIcon}
           sub={
-            district
-              ? `${formatPercent(percentOf(agg.total, overview.all.total))} of Selangor`
-              : `${overview.districts.length} JKM district offices`
+            row.active
+              ? `${formatNumber(row.active.total)} active (${formatPercent(percentOf(row.active.total, reg.total))})`
+              : "Cumulative JKM registrations"
           }
         />
         <StatCard
           label="Most common category"
-          value={topCategory.name}
+          value={top.name}
           icon={PuzzlePieceIcon}
-          progress={percentOf(topCategory.count, agg.total)}
-          sub={`${formatPercent(percentOf(topCategory.count, agg.total))} of registrations`}
+          progress={percentOf(top.total, reg.total)}
+          sub={`${formatPercent(percentOf(top.total, reg.total))} of registrations`}
         />
         <StatCard
           label="Female"
-          value={formatPercent(percentOf(female, agg.total))}
+          value={formatPercent(percentOf(reg.female, reg.total))}
           icon={GenderIntersexIcon}
-          progress={percentOf(female, agg.total)}
-          sub={`${formatNumber(female)} women and girls`}
+          progress={percentOf(reg.female, reg.total)}
+          sub={`${formatNumber(reg.female)} women and girls`}
         />
         <StatCard
-          label="Children (0–14)"
-          value={formatPercent(percentOf(children, agg.total))}
-          icon={BabyIcon}
-          progress={percentOf(children, agg.total)}
-          sub={`${formatNumber(children)} future job-seekers`}
+          label="Live in urban areas"
+          value={formatPercent(policy.urbanShare, 0)}
+          icon={CityIcon}
+          progress={policy.urbanShare}
+          sub={`${formatPercent(policy.ruralShare, 0)} rural (Selangor OKU Policy)`}
         />
+      </div>
+
+      <div className="grid gap-4 lg:grid-cols-3">
+        <ChartCard title="Disability category by sex" className="lg:col-span-2">
+          <BarChart
+            data={categories}
+            xKey="name"
+            bars={[
+              { key: "male", label: "Male" },
+              { key: "female", label: "Female" },
+            ]}
+            forceBars
+            showLegend
+            height={300}
+          />
+        </ChartCard>
+        <ChartCard title="Sex">
+          <PieChart
+            data={gender}
+            nameKey="name"
+            valueKey="count"
+            height={300}
+          />
+        </ChartCard>
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
         <ChartCard title="Disability category">
           <RankedBars
-            items={agg.category.map((c) => ({
+            items={categories.map((c) => ({
               label: c.name,
-              value: c.count,
-              caption: formatPercent(percentOf(c.count, agg.total)),
+              value: c.total,
+              caption: formatPercent(percentOf(c.total, reg.total)),
             }))}
           />
         </ChartCard>
-        <ChartCard title="Top 10 sub-categories">
-          <RankedBars
-            items={agg.subCategory.map((c) => ({
-              label: c.name,
-              value: c.count,
-            }))}
-          />
+        <ChartCard title="Registrations no longer active, by category">
+          {notActiveShare ? (
+            <RankedBars
+              items={notActiveShare}
+              format={(v) => formatPercent(v)}
+              max={100}
+            />
+          ) : (
+            <p className="text-sm text-muted-foreground">
+              The {row.year} JKM report has no active / not-active split. Choose
+              2022 or later.
+            </p>
+          )}
         </ChartCard>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-3">
-        <ChartCard title="Age distribution" className="lg:col-span-2">
-          <BarChart
-            data={agg.ageBands}
-            xKey="name"
-            bars={[{ key: "count", label: "OKU" }]}
-            forceBars
-            height={280}
-          />
-        </ChartCard>
-        <ChartCard title="Gender">
-          <PieChart
-            data={agg.gender}
-            nameKey="name"
-            valueKey="count"
-            height={280}
-          />
-        </ChartCard>
-      </div>
-
-      <div className="grid gap-4 lg:grid-cols-2">
-        <ChartCard title="Ethnicity">
-          <RankedBars
-            items={agg.ethnicity.map((c) => ({
-              label: c.name,
-              value: c.count,
-              caption: formatPercent(percentOf(c.count, agg.total)),
-            }))}
-          />
-        </ChartCard>
-        <ChartCard title="Marital status">
-          <RankedBars
-            items={agg.marital
-              .filter((c) => c.count)
-              .map((c) => ({
-                label: c.name,
-                value: c.count,
-                caption: formatPercent(percentOf(c.count, agg.total)),
-              }))}
-          />
-        </ChartCard>
-      </div>
+      <ChartCard title={`Registered OKU by district (${policy.period})`}>
+        <RankedBars
+          items={policy.districts.map((d) => ({
+            label: d.name,
+            value: d.count,
+            caption: formatPercent(percentOf(d.count, policy.total)),
+          }))}
+        />
+        <p className="mt-3 text-xs text-muted-foreground">
+          The policy gives district totals only, so the category and sex charts
+          above are for Selangor as a whole.
+        </p>
+      </ChartCard>
 
       <SourceNote>
-        {overview.meta.source}. Counts only — no individual records are stored
-        in the dashboard.
+        {meta.jkmSource}. District and urban/rural figures: {meta.policySource}.
+        Counts only — no individual records are stored.
       </SourceNote>
     </div>
   );

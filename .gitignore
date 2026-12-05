@@ -51,8 +51,8 @@ backends/**/*.db
 backends/**/*.sqlite
 backends/**/.env
 
-# Raw agency data (contains personal data) — never commit. Only the aggregated
-# src/data/oku-stats.json built by scripts/build_oku_stats.py is committed.
+# Raw agency data (contains personal data) — never commit. The dashboard uses
+# only published aggregate counts (src/data/oku-public.json).
 /data/raw/
 *.xlsx
 *.xls

@@ -1,23 +1,15 @@
 import {
   BriefcaseIcon,
-  CalendarPlusIcon,
+  HandHeartIcon,
+  UserCheckIcon,
   UsersThreeIcon,
-  WheelchairIcon,
 } from "@phosphor-icons/react";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ChartCard, LineChart, PieChart, StatCard } from "@/components/charts";
+import { ChartCard, LineChart, StatCard } from "@/components/charts";
 import { PageHeader } from "@/components/oku/PageHeader";
 import { RankedBars } from "@/components/oku/RankedBars";
 import { SourceNote } from "@/components/oku/SourceNote";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
 import { okuOverviewQuery } from "@/features/oku-stats/queries";
 import { formatNumber, formatPercent, percentOf } from "@/lib/oku-format";
 
@@ -27,154 +19,128 @@ export const Route = createFileRoute("/_app/")({
   component: OverviewPage,
 });
 
+function trend(current: number, previous: number) {
+  const change = percentOf(current - previous, previous);
+  return { value: formatPercent(Math.abs(change)), up: change >= 0 };
+}
+
 function OverviewPage() {
   const { data } = useSuspenseQuery(okuOverviewQuery());
-  const { all, meta, districtSummary } = data;
+  const { years, policy, meta, allowanceNames } = data;
 
-  const years = all.registrationsByYear;
   const latest = years[years.length - 1];
   const previous = years[years.length - 2];
-  const yoy = percentOf(latest.count - previous.count, previous.count);
-  const employmentRate = percentOf(all.employedWorkingAge, all.workingAge);
+  const active = latest.active?.total ?? 0;
+  const workers = latest.allowances.workerAllowance.recipients;
+  const unable = latest.allowances.unableToWork.recipients;
 
-  const statusSlices = all.employmentStatusWorkingAge.filter((s) => s.count);
+  const growth = years.map((y) => ({
+    year: String(y.year),
+    registered: y.registered.total,
+    active: y.active?.total ?? null,
+  }));
 
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
         title="Overview"
-        description="OKU registrations and employment across Selangor, at a glance. Drill into each module from the sidebar."
+        description={`OKU registered with JKM in Selangor, ${years[0].year}–${latest.year}, from public JKM reports and the Selangor OKU Policy 2026–2030.`}
       />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
-          label="Registered OKU"
-          value={formatNumber(all.total)}
+          label={`Registered OKU (${latest.year})`}
+          value={formatNumber(latest.registered.total)}
           icon={UsersThreeIcon}
-          sub={`Approved by JKM, ${years[0].name}–${latest.name}`}
+          trend={trend(latest.registered.total, previous.registered.total)}
+          sub={`Cumulative JKM registrations, vs ${formatNumber(previous.registered.total)} in ${previous.year}`}
         />
         <StatCard
-          label="Working age (15–64)"
-          value={formatNumber(all.workingAge)}
-          icon={WheelchairIcon}
-          progress={percentOf(all.workingAge, all.total)}
-          sub={`${formatPercent(percentOf(all.workingAge, all.total))} of registrations`}
+          label="Active registrations"
+          value={formatNumber(active)}
+          icon={UserCheckIcon}
+          progress={percentOf(active, latest.registered.total)}
+          sub={`${formatPercent(percentOf(active, latest.registered.total))} of all registered OKU`}
         />
         <StatCard
-          label="Employment rate"
-          value={formatPercent(employmentRate)}
+          label="OKU workers on allowance"
+          value={formatNumber(workers)}
           icon={BriefcaseIcon}
-          progress={employmentRate}
-          sub={`${formatNumber(all.employedWorkingAge)} working-age OKU in work`}
+          trend={trend(workers, previous.allowances.workerAllowance.recipients)}
+          sub={`${allowanceNames.workerAllowance} recipients, ${latest.year}`}
         />
         <StatCard
-          label={`New registrations ${latest.name}`}
-          value={formatNumber(latest.count)}
-          icon={CalendarPlusIcon}
-          trend={{
-            value: formatPercent(Math.abs(yoy)),
-            up: yoy >= 0,
-          }}
-          sub={`vs ${formatNumber(previous.count)} in ${previous.name}`}
+          label="Unable to work, on aid"
+          value={formatNumber(unable)}
+          icon={HandHeartIcon}
+          trend={trend(unable, previous.allowances.unableToWork.recipients)}
+          sub={`${allowanceNames.unableToWork} recipients, ${latest.year}`}
         />
       </div>
 
       <div className="grid gap-4 lg:grid-cols-3">
-        <ChartCard title="New registrations per year" className="lg:col-span-2">
+        <ChartCard
+          title="Registered and active OKU per year"
+          className="lg:col-span-2"
+        >
           <LineChart
-            data={years}
-            xKey="name"
-            series={[{ key: "count", label: "Registrations" }]}
-            height={420}
+            data={growth}
+            xKey="year"
+            series={[
+              { key: "registered", label: "Registered (cumulative)" },
+              { key: "active", label: "Active" },
+            ]}
+            showLegend
+            height={360}
           />
+          <p className="mt-3 text-xs text-muted-foreground">
+            The {years[0].year} report has no active / not-active split.
+          </p>
         </ChartCard>
-        <ChartCard title="Employment status (working age)">
-          <PieChart
-            data={statusSlices}
-            nameKey="name"
-            valueKey="count"
-            height={200}
-            showLabel={false}
-          />
+        <ChartCard title={`Disability category (${latest.year})`}>
           <RankedBars
-            className="mt-2"
-            items={statusSlices.map((s) => ({
-              label: s.name,
-              value: percentOf(s.count, all.workingAge),
-            }))}
-            format={(v) => formatPercent(v)}
-            max={100}
+            items={[...latest.registered.byCategory]
+              .sort((a, b) => b.total - a.total)
+              .map((c) => ({
+                label: c.name,
+                value: c.total,
+                caption: formatPercent(
+                  percentOf(c.total, latest.registered.total),
+                ),
+              }))}
           />
         </ChartCard>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-3">
-        <ChartCard title="Registrations by disability category">
-          <RankedBars
-            items={all.category.map((c) => ({
-              label: c.name,
-              value: c.count,
-            }))}
-          />
-        </ChartCard>
-        <ChartCard
-          title="Districts"
-          className="lg:col-span-2"
-          action={
-            <Link
-              to="/employment"
-              className="text-xs text-primary underline-offset-4 hover:underline"
-            >
-              Employment detail →
-            </Link>
-          }
-        >
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>District</TableHead>
-                <TableHead className="text-right">Registered</TableHead>
-                <TableHead className="text-right">Working age</TableHead>
-                <TableHead className="text-right">Employed</TableHead>
-                <TableHead className="text-right">Rate</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {districtSummary.map((d) => (
-                <TableRow key={d.name}>
-                  <TableCell>
-                    <Link
-                      to="/profiles"
-                      search={{ district: d.name }}
-                      className="font-medium hover:underline"
-                    >
-                      {d.name}
-                    </Link>
-                  </TableCell>
-                  <TableCell className="text-right tabular-nums">
-                    {formatNumber(d.total)}
-                  </TableCell>
-                  <TableCell className="text-right tabular-nums">
-                    {formatNumber(d.workingAge)}
-                  </TableCell>
-                  <TableCell className="text-right tabular-nums">
-                    {formatNumber(d.employed)}
-                  </TableCell>
-                  <TableCell className="text-right tabular-nums">
-                    {formatPercent(d.rate)}
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </ChartCard>
-      </div>
+      <ChartCard
+        title={`Registered OKU by district (${policy.period})`}
+        action={
+          <Link
+            to="/profiles"
+            className="text-xs text-primary underline-offset-4 hover:underline"
+          >
+            Profile detail →
+          </Link>
+        }
+      >
+        <RankedBars
+          items={policy.districts.map((d) => ({
+            label: d.name,
+            value: d.count,
+            caption: formatPercent(percentOf(d.count, policy.total)),
+          }))}
+        />
+        <p className="mt-3 text-xs text-muted-foreground">
+          District totals come from the Selangor OKU Policy (
+          {formatNumber(policy.total)} OKU registered {policy.period}). It
+          counts a different period from the JKM annual report, so its total
+          differs from the {formatNumber(latest.registered.total)} above.
+        </p>
+      </ChartCard>
 
       <SourceNote>
-        {meta.source}. {formatNumber(meta.records)} records, aggregated on{" "}
-        {meta.generatedOn}. Employment rate = OKU aged{" "}
-        {meta.workingAgeDefinition} working in the private sector, government or
-        self-employed.
+        {meta.jkmSource}. District figures: {meta.policySource}. Published
+        aggregate counts only — no individual records are stored.
       </SourceNote>
     </div>
   );

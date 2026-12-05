@@ -1,0 +1,840 @@
+{
+  "meta": {
+    "jkmSource": "Jabatan Kebajikan Masyarakat (JKM), Laporan Statistik 2021–2025 — Selangor row of Tables 9.1 (registered, cumulative), 9.4 (active), 9.7 (not active), 1.13, 1.15 and 1.17",
+    "policySource": "Majlis Tindakan OKU Selangor (2026), Dasar OKU Negeri Selangor dan Pelan Tindakan 2026–2030, pp. 24–28 (citing JKM 2025, DOSM 2022 and UNDP 2024)",
+    "compiledOn": "2026-12-05",
+    "note": "All figures are published aggregate counts. The 2021 report has no active / not-active split."
+  },
+  "allowanceNames": {
+    "workerAllowance": "Elaun Pekerja OKU",
+    "unableToWork": "Bantuan OKU Tidak Berupaya Bekerja",
+    "carers": "Bantuan Penjagaan OKU Terlantar"
+  },
+  "years": [
+    {
+      "year": 2021,
+      "registered": {
+        "male": 65755,
+        "female": 35080,
+        "total": 100835,
+        "byCategory": [
+          {
+            "name": "Physical",
+            "male": 26726,
+            "female": 13616,
+            "total": 40342
+          },
+          {
+            "name": "Learning",
+            "male": 23350,
+            "female": 10803,
+            "total": 34153
+          },
+          {
+            "name": "Visual",
+            "male": 4818,
+            "female": 2717,
+            "total": 7535
+          },
+          {
+            "name": "Mental",
+            "male": 3898,
+            "female": 2793,
+            "total": 6691
+          },
+          {
+            "name": "Hearing",
+            "male": 3516,
+            "female": 2950,
+            "total": 6466
+          },
+          {
+            "name": "Multiple",
+            "male": 3166,
+            "female": 2075,
+            "total": 5241
+          },
+          {
+            "name": "Speech",
+            "male": 281,
+            "female": 126,
+            "total": 407
+          }
+        ]
+      },
+      "active": null,
+      "notActive": null,
+      "allowances": {
+        "workerAllowance": {
+          "recipients": 11767,
+          "rmThousand": 62120.4
+        },
+        "unableToWork": {
+          "recipients": 11230,
+          "rmThousand": 39215.4
+        },
+        "carers": {
+          "recipients": 2132,
+          "rmThousand": 12755.5
+        }
+      }
+    },
+    {
+      "year": 2022,
+      "registered": {
+        "male": 72673,
+        "female": 38422,
+        "total": 111095,
+        "byCategory": [
+          {
+            "name": "Physical",
+            "male": 29370,
+            "female": 14963,
+            "total": 44333
+          },
+          {
+            "name": "Learning",
+            "male": 26343,
+            "female": 11946,
+            "total": 38289
+          },
+          {
+            "name": "Visual",
+            "male": 5258,
+            "female": 2942,
+            "total": 8200
+          },
+          {
+            "name": "Mental",
+            "male": 4189,
+            "female": 3039,
+            "total": 7228
+          },
+          {
+            "name": "Hearing",
+            "male": 3740,
+            "female": 3150,
+            "total": 6890
+          },
+          {
+            "name": "Multiple",
+            "male": 3459,
+            "female": 2246,
+            "total": 5705
+          },
+          {
+            "name": "Speech",
+            "male": 314,
+            "female": 136,
+            "total": 450
+          }
+        ]
+      },
+      "active": {
+        "male": 67587,
+        "female": 35786,
+        "total": 103373,
+        "byCategory": [
+          {
+            "name": "Physical",
+            "male": 25872,
+            "female": 13131,
+            "total": 39003
+          },
+          {
+            "name": "Learning",
+            "male": 25998,
+            "female": 11747,
+            "total": 37745
+          },
+          {
+            "name": "Visual",
+            "male": 4765,
+            "female": 2758,
+            "total": 7523
+          },
+          {
+            "name": "Mental",
+            "male": 3907,
+            "female": 2869,
+            "total": 6776
+          },
+          {
+            "name": "Hearing",
+            "male": 3585,
+            "female": 3073,
+            "total": 6658
+          },
+          {
+            "name": "Multiple",
+            "male": 3174,
+            "female": 2077,
+            "total": 5251
+          },
+          {
+            "name": "Speech",
+            "male": 286,
+            "female": 131,
+            "total": 417
+          }
+        ]
+      },
+      "notActive": {
+        "male": 5086,
+        "female": 2636,
+        "total": 7722,
+        "byCategory": [
+          {
+            "name": "Physical",
+            "male": 3498,
+            "female": 1832,
+            "total": 5330
+          },
+          {
+            "name": "Learning",
+            "male": 345,
+            "female": 199,
+            "total": 544
+          },
+          {
+            "name": "Visual",
+            "male": 493,
+            "female": 184,
+            "total": 677
+          },
+          {
+            "name": "Mental",
+            "male": 282,
+            "female": 170,
+            "total": 452
+          },
+          {
+            "name": "Hearing",
+            "male": 155,
+            "female": 77,
+            "total": 232
+          },
+          {
+            "name": "Multiple",
+            "male": 285,
+            "female": 169,
+            "total": 454
+          },
+          {
+            "name": "Speech",
+            "male": 28,
+            "female": 5,
+            "total": 33
+          }
+        ]
+      },
+      "allowances": {
+        "workerAllowance": {
+          "recipients": 13009,
+          "rmThousand": 67236.2
+        },
+        "unableToWork": {
+          "recipients": 13004,
+          "rmThousand": 43894.1
+        },
+        "carers": {
+          "recipients": 2358,
+          "rmThousand": 13691.0
+        }
+      }
+    },
+    {
+      "year": 2023,
+      "registered": {
+        "male": 80850,
+        "female": 42542,
+        "total": 123392,
+        "byCategory": [
+          {
+            "name": "Physical",
+            "male": 32202,
+            "female": 16589,
+            "total": 48791
+          },
+          {
+            "name": "Learning",
+            "male": 30135,
+            "female": 13337,
+            "total": 43472
+          },
+          {
+            "name": "Visual",
+            "male": 5807,
+            "female": 3271,
+            "total": 9078
+          },
+          {
+            "name": "Mental",
+            "male": 4578,
+            "female": 3369,
+            "total": 7947
+          },
+          {
+            "name": "Hearing",
+            "male": 4013,
+            "female": 3405,
+            "total": 7418
+          },
+          {
+            "name": "Multiple",
+            "male": 3768,
+            "female": 2430,
+            "total": 6198
+          },
+          {
+            "name": "Speech",
+            "male": 347,
+            "female": 141,
+            "total": 488
+          }
+        ]
+      },
+      "active": {
+        "male": 74786,
+        "female": 39464,
+        "total": 114250,
+        "byCategory": [
+          {
+            "name": "Physical",
+            "male": 28044,
+            "female": 14466,
+            "total": 42510
+          },
+          {
+            "name": "Learning",
+            "male": 29718,
+            "female": 13087,
+            "total": 42805
+          },
+          {
+            "name": "Visual",
+            "male": 5219,
+            "female": 3053,
+            "total": 8272
+          },
+          {
+            "name": "Mental",
+            "male": 4240,
+            "female": 3172,
+            "total": 7412
+          },
+          {
+            "name": "Hearing",
+            "male": 3812,
+            "female": 3319,
+            "total": 7131
+          },
+          {
+            "name": "Multiple",
+            "male": 3440,
+            "female": 2232,
+            "total": 5672
+          },
+          {
+            "name": "Speech",
+            "male": 313,
+            "female": 135,
+            "total": 448
+          }
+        ]
+      },
+      "notActive": {
+        "male": 6064,
+        "female": 3078,
+        "total": 9142,
+        "byCategory": [
+          {
+            "name": "Physical",
+            "male": 4158,
+            "female": 2123,
+            "total": 6281
+          },
+          {
+            "name": "Learning",
+            "male": 417,
+            "female": 250,
+            "total": 667
+          },
+          {
+            "name": "Visual",
+            "male": 588,
+            "female": 218,
+            "total": 806
+          },
+          {
+            "name": "Mental",
+            "male": 338,
+            "female": 197,
+            "total": 535
+          },
+          {
+            "name": "Hearing",
+            "male": 201,
+            "female": 86,
+            "total": 287
+          },
+          {
+            "name": "Multiple",
+            "male": 328,
+            "female": 198,
+            "total": 526
+          },
+          {
+            "name": "Speech",
+            "male": 34,
+            "female": 6,
+            "total": 40
+          }
+        ]
+      },
+      "allowances": {
+        "workerAllowance": {
+          "recipients": 13075,
+          "rmThousand": 68292.0
+        },
+        "unableToWork": {
+          "recipients": 14984,
+          "rmThousand": 50401.2
+        },
+        "carers": {
+          "recipients": 2592,
+          "rmThousand": 14706.5
+        }
+      }
+    },
+    {
+      "year": 2024,
+      "registered": {
+        "male": 89835,
+        "female": 46993,
+        "total": 136828,
+        "byCategory": [
+          {
+            "name": "Physical",
+            "male": 35136,
+            "female": 18160,
+            "total": 53296
+          },
+          {
+            "name": "Learning",
+            "male": 34619,
+            "female": 15093,
+            "total": 49712
+          },
+          {
+            "name": "Visual",
+            "male": 6352,
+            "female": 3611,
+            "total": 9963
+          },
+          {
+            "name": "Mental",
+            "male": 4940,
+            "female": 3734,
+            "total": 8674
+          },
+          {
+            "name": "Hearing",
+            "male": 4340,
+            "female": 3643,
+            "total": 7983
+          },
+          {
+            "name": "Multiple",
+            "male": 4075,
+            "female": 2600,
+            "total": 6675
+          },
+          {
+            "name": "Speech",
+            "male": 373,
+            "female": 152,
+            "total": 525
+          }
+        ]
+      },
+      "active": {
+        "male": 83571,
+        "female": 43802,
+        "total": 127373,
+        "byCategory": [
+          {
+            "name": "Physical",
+            "male": 30852,
+            "female": 15969,
+            "total": 46821
+          },
+          {
+            "name": "Learning",
+            "male": 34181,
+            "female": 14822,
+            "total": 49003
+          },
+          {
+            "name": "Visual",
+            "male": 5745,
+            "female": 3389,
+            "total": 9134
+          },
+          {
+            "name": "Mental",
+            "male": 4589,
+            "female": 3529,
+            "total": 8118
+          },
+          {
+            "name": "Hearing",
+            "male": 4132,
+            "female": 3553,
+            "total": 7685
+          },
+          {
+            "name": "Multiple",
+            "male": 3736,
+            "female": 2394,
+            "total": 6130
+          },
+          {
+            "name": "Speech",
+            "male": 336,
+            "female": 146,
+            "total": 482
+          }
+        ]
+      },
+      "notActive": {
+        "male": 6264,
+        "female": 3191,
+        "total": 9455,
+        "byCategory": [
+          {
+            "name": "Physical",
+            "male": 4284,
+            "female": 2191,
+            "total": 6475
+          },
+          {
+            "name": "Learning",
+            "male": 438,
+            "female": 271,
+            "total": 709
+          },
+          {
+            "name": "Visual",
+            "male": 607,
+            "female": 222,
+            "total": 829
+          },
+          {
+            "name": "Mental",
+            "male": 351,
+            "female": 205,
+            "total": 556
+          },
+          {
+            "name": "Hearing",
+            "male": 208,
+            "female": 90,
+            "total": 298
+          },
+          {
+            "name": "Multiple",
+            "male": 339,
+            "female": 206,
+            "total": 545
+          },
+          {
+            "name": "Speech",
+            "male": 37,
+            "female": 6,
+            "total": 43
+          }
+        ]
+      },
+      "allowances": {
+        "workerAllowance": {
+          "recipients": 13977,
+          "rmThousand": 65419.2
+        },
+        "unableToWork": {
+          "recipients": 18014,
+          "rmThousand": 57967.2
+        },
+        "carers": {
+          "recipients": 3189,
+          "rmThousand": 16254.0
+        }
+      }
+    },
+    {
+      "year": 2025,
+      "registered": {
+        "male": 98939,
+        "female": 51386,
+        "total": 150325,
+        "byCategory": [
+          {
+            "name": "Physical",
+            "male": 38160,
+            "female": 19785,
+            "total": 57945
+          },
+          {
+            "name": "Learning",
+            "male": 39097,
+            "female": 16711,
+            "total": 55808
+          },
+          {
+            "name": "Visual",
+            "male": 6882,
+            "female": 3935,
+            "total": 10817
+          },
+          {
+            "name": "Mental",
+            "male": 5322,
+            "female": 4098,
+            "total": 9420
+          },
+          {
+            "name": "Hearing",
+            "male": 4665,
+            "female": 3869,
+            "total": 8534
+          },
+          {
+            "name": "Multiple",
+            "male": 4413,
+            "female": 2825,
+            "total": 7238
+          },
+          {
+            "name": "Speech",
+            "male": 400,
+            "female": 163,
+            "total": 563
+          }
+        ]
+      },
+      "active": {
+        "male": 92417,
+        "female": 48082,
+        "total": 140499,
+        "byCategory": [
+          {
+            "name": "Physical",
+            "male": 33712,
+            "female": 17527,
+            "total": 51239
+          },
+          {
+            "name": "Learning",
+            "male": 38627,
+            "female": 16425,
+            "total": 55052
+          },
+          {
+            "name": "Visual",
+            "male": 6259,
+            "female": 3698,
+            "total": 9957
+          },
+          {
+            "name": "Mental",
+            "male": 4951,
+            "female": 3889,
+            "total": 8840
+          },
+          {
+            "name": "Hearing",
+            "male": 4451,
+            "female": 3775,
+            "total": 8226
+          },
+          {
+            "name": "Multiple",
+            "male": 4055,
+            "female": 2612,
+            "total": 6667
+          },
+          {
+            "name": "Speech",
+            "male": 362,
+            "female": 156,
+            "total": 518
+          }
+        ]
+      },
+      "notActive": {
+        "male": 6522,
+        "female": 3304,
+        "total": 9826,
+        "byCategory": [
+          {
+            "name": "Physical",
+            "male": 4448,
+            "female": 2258,
+            "total": 6706
+          },
+          {
+            "name": "Learning",
+            "male": 470,
+            "female": 286,
+            "total": 756
+          },
+          {
+            "name": "Visual",
+            "male": 623,
+            "female": 237,
+            "total": 860
+          },
+          {
+            "name": "Mental",
+            "male": 371,
+            "female": 209,
+            "total": 580
+          },
+          {
+            "name": "Hearing",
+            "male": 214,
+            "female": 94,
+            "total": 308
+          },
+          {
+            "name": "Multiple",
+            "male": 358,
+            "female": 213,
+            "total": 571
+          },
+          {
+            "name": "Speech",
+            "male": 38,
+            "female": 7,
+            "total": 45
+          }
+        ]
+      },
+      "allowances": {
+        "workerAllowance": {
+          "recipients": 13701,
+          "rmThousand": 65507.9
+        },
+        "unableToWork": {
+          "recipients": 18736,
+          "rmThousand": 62133.0
+        },
+        "carers": {
+          "recipients": 4232,
+          "rmThousand": 19287.0
+        }
+      }
+    }
+  ],
+  "policy": {
+    "period": "2011–2025",
+    "total": 147696,
+    "male": 97191,
+    "female": 50505,
+    "urbanShare": 63,
+    "ruralShare": 37,
+    "districts": [
+      {
+        "name": "Hulu Langat",
+        "count": 25600
+      },
+      {
+        "name": "Klang",
+        "count": 23676
+      },
+      {
+        "name": "Gombak",
+        "count": 19308
+      },
+      {
+        "name": "Subang Jaya",
+        "count": 16575
+      },
+      {
+        "name": "Shah Alam",
+        "count": 15653
+      },
+      {
+        "name": "Petaling Jaya",
+        "count": 12993
+      },
+      {
+        "name": "Kuala Selangor",
+        "count": 8403
+      },
+      {
+        "name": "Hulu Selangor",
+        "count": 7701
+      },
+      {
+        "name": "Kuala Langat",
+        "count": 7375
+      },
+      {
+        "name": "Sabak Bernam",
+        "count": 5222
+      },
+      {
+        "name": "Sepang",
+        "count": 5190
+      }
+    ],
+    "categories": [
+      {
+        "name": "Physical",
+        "count": 57038
+      },
+      {
+        "name": "Learning",
+        "count": 54624
+      },
+      {
+        "name": "Visual",
+        "count": 10665
+      },
+      {
+        "name": "Mental",
+        "count": 9259
+      },
+      {
+        "name": "Hearing",
+        "count": 8445
+      },
+      {
+        "name": "Multiple",
+        "count": 7103
+      },
+      {
+        "name": "Speech",
+        "count": 560
+      }
+    ]
+  },
+  "national": {
+    "workingAgeShare": 50,
+    "sectors": [
+      {
+        "name": "Government sector",
+        "count": 3724,
+        "share": 0.55
+      },
+      {
+        "name": "Private sector",
+        "count": 3186,
+        "share": 0.47
+      }
+    ],
+    "householdIncome": 4390,
+    "householdSpending": 3974
+  }
+}

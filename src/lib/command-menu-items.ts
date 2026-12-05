@@ -9,7 +9,6 @@ import {
   MoonIcon,
   PuzzlePieceIcon,
   SignOutIcon,
-  UserCheckIcon,
   UserIcon,
 } from "@phosphor-icons/react";
 import type { ComponentType } from "react";
@@ -50,23 +49,16 @@ export const commandMenuGroups: CommandMenuGroupConfig[] = [
       {
         key: "profiles",
         label: "OKU Profiles",
-        description: "Disability, age, gender by district",
+        description: "Disability category, sex and district",
         icon: IdentificationCardIcon,
         href: "/profiles",
       },
       {
         key: "employment",
         label: "Employment Statistics",
-        description: "Employment rates of working-age OKU",
+        description: "OKU workers, aid recipients and district job markets",
         icon: BriefcaseIcon,
         href: "/employment",
-      },
-      {
-        key: "placements",
-        label: "OKU Job Placements",
-        description: "PERKESO placements by sector, job and salary",
-        icon: UserCheckIcon,
-        href: "/placements",
       },
       {
         key: "labour-market",

@@ -1,239 +1,205 @@
 import {
   BriefcaseIcon,
-  HandshakeIcon,
-  UserCircleDashedIcon,
-  UsersIcon,
+  BuildingsIcon,
+  HandHeartIcon,
+  StorefrontIcon,
 } from "@phosphor-icons/react";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
-import { BarChart, ChartCard, PieChart, StatCard } from "@/components/charts";
-import { DistrictSelect } from "@/components/oku/DistrictSelect";
+import { BarChart, ChartCard, LineChart, StatCard } from "@/components/charts";
 import { PageHeader } from "@/components/oku/PageHeader";
-import { RankedBars } from "@/components/oku/RankedBars";
 import { SourceNote } from "@/components/oku/SourceNote";
-import { compareWithPopulation } from "@/features/oku-stats/compare";
+import { YearSelect } from "@/components/oku/YearSelect";
 import {
-  okuAggregateQuery,
-  okuOverviewQuery,
-} from "@/features/oku-stats/queries";
-import type { EmploymentRate } from "@/features/oku-stats/types";
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { districtContext } from "@/features/oku-stats/compare";
+import { okuOverviewQuery } from "@/features/oku-stats/queries";
 import { formatNumber, formatPercent, percentOf } from "@/lib/oku-format";
 
 const searchSchema = z.object({
-  district: z.string().optional().default(""),
+  // 0 = the latest report year.
+  year: z.coerce.number().int().optional().default(0),
 });
 
 export const Route = createFileRoute("/_app/employment")({
   validateSearch: searchSchema,
-  loaderDeps: ({ search }) => ({ district: search.district }),
-  loader: ({ context, deps }) =>
-    Promise.all([
-      context.queryClient.ensureQueryData(okuOverviewQuery()),
-      context.queryClient.ensureQueryData(okuAggregateQuery(deps.district)),
-    ]),
+  loader: ({ context }) =>
+    context.queryClient.ensureQueryData(okuOverviewQuery()),
   component: EmploymentPage,
 });
 
-function rateBars(rows: EmploymentRate[]) {
-  return rows
-    .filter((r) => r.workingAge > 0)
-    .map((r) => ({
-      label: r.name,
-      value: r.rate,
-      caption: `${formatNumber(r.employed)} of ${formatNumber(r.workingAge)}`,
-    }));
-}
-
 function EmploymentPage() {
-  const { district } = Route.useSearch();
+  const search = Route.useSearch();
   const navigate = Route.useNavigate();
-  const { data: overview } = useSuspenseQuery(okuOverviewQuery());
-  const { data: agg } = useSuspenseQuery(okuAggregateQuery(district));
+  const { data } = useSuspenseQuery(okuOverviewQuery());
+  const { years, allowanceNames, national, policy, labour, meta } = data;
 
-  const rate = percentOf(agg.employedWorkingAge, agg.workingAge);
-  const selangorRate = percentOf(
-    overview.all.employedWorkingAge,
-    overview.all.workingAge,
-  );
-  const notWorking =
-    agg.employmentStatusWorkingAge.find((s) => s.name === "Not working")
-      ?.count ?? 0;
-  const selfEmployed =
-    agg.employmentStatus.find((s) => s.name === "Self-employed")?.count ?? 0;
-  const statusSlices = agg.employmentStatusWorkingAge.filter((s) => s.count);
-  const byDistrict = [...overview.districtSummary].sort(
-    (a, b) => b.rate - a.rate,
-  );
-  const { labour } = overview;
-  const comparison = compareWithPopulation(overview.districtSummary, labour);
-  const populationRate =
-    (labour.districts.reduce((s, d) => s + d.employedThousands, 0) /
-      labour.districts.reduce((s, d) => s + d.workingAgeThousands, 0)) *
-    100;
+  const row =
+    years.find((y) => y.year === search.year) ?? years[years.length - 1];
+  const prev = years.find((y) => y.year === row.year - 1);
+
+  const workers = row.allowances.workerAllowance.recipients;
+  const unable = row.allowances.unableToWork.recipients;
+  const change = (now: number, before?: number) =>
+    before
+      ? {
+          value: formatPercent(Math.abs(percentOf(now - before, before))),
+          up: now >= before,
+        }
+      : undefined;
+
+  const recipients = years.map((y) => ({
+    year: String(y.year),
+    workers: y.allowances.workerAllowance.recipients,
+    unable: y.allowances.unableToWork.recipients,
+    carers: y.allowances.carers.recipients,
+  }));
+  const paid = years.map((y) => ({
+    year: String(y.year),
+    workers: Math.round(y.allowances.workerAllowance.rmThousand / 100) / 10,
+    unable: Math.round(y.allowances.unableToWork.rmThousand / 100) / 10,
+    carers: Math.round(y.allowances.carers.rmThousand / 100) / 10,
+  }));
+
+  const [government, privateSector] = national.sectors;
+  const context = districtContext(policy.districts, labour);
 
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
         title="Employment Statistics"
-        description={`Employment of working-age OKU (${overview.meta.workingAgeDefinition}) in ${district || "Selangor"}, by disability, age, gender and occupation.`}
+        description={`How many OKU in Selangor work or cannot work, from JKM allowance data (report ${row.year}), with national job-sector figures and DOSM district labour data.`}
         actions={
-          <DistrictSelect
-            districts={overview.districts}
-            value={district}
-            onChange={(d) => navigate({ search: { district: d } })}
+          <YearSelect
+            years={years.map((y) => y.year)}
+            value={row.year}
+            onChange={(year) => navigate({ search: { year } })}
           />
         }
       />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
-          label="Working-age OKU"
-          value={formatNumber(agg.workingAge)}
-          icon={UsersIcon}
-          sub={`${formatPercent(percentOf(agg.workingAge, agg.total))} of registrations`}
-        />
-        <StatCard
-          label="Employment rate"
-          value={formatPercent(rate)}
+          label="OKU workers on allowance"
+          value={formatNumber(workers)}
           icon={BriefcaseIcon}
-          progress={rate}
-          trend={
-            district
-              ? {
-                  value: `${Math.abs(rate - selangorRate).toFixed(1)} pts`,
-                  up: rate >= selangorRate,
-                }
-              : undefined
-          }
+          trend={change(workers, prev?.allowances.workerAllowance.recipients)}
           sub={
-            district
-              ? `Selangor average ${formatPercent(selangorRate)}`
-              : `${formatNumber(agg.employedWorkingAge)} in work`
+            row.active
+              ? `${formatNumber(Math.round(percentOf(workers, row.active.total) * 10) / 10)} per 100 active OKU`
+              : allowanceNames.workerAllowance
           }
         />
         <StatCard
-          label="Not working"
-          value={formatNumber(notWorking)}
-          icon={UserCircleDashedIcon}
-          progress={percentOf(notWorking, agg.workingAge)}
-          sub="Working-age OKU without a job — the target group for matching"
+          label="Unable to work, on aid"
+          value={formatNumber(unable)}
+          icon={HandHeartIcon}
+          trend={change(unable, prev?.allowances.unableToWork.recipients)}
+          sub={allowanceNames.unableToWork}
         />
         <StatCard
-          label="Self-employed"
-          value={formatNumber(selfEmployed)}
-          icon={HandshakeIcon}
-          sub="Entrepreneurs — candidates for TEKUN / SOCSO grants"
+          label="OKU in government jobs"
+          value={formatPercent(government.share, 2)}
+          icon={BuildingsIcon}
+          sub={`${formatNumber(government.count)} people — Malaysia-wide`}
+        />
+        <StatCard
+          label="OKU in private-sector jobs"
+          value={formatPercent(privateSector.share, 2)}
+          icon={StorefrontIcon}
+          sub={`${formatNumber(privateSector.count)} people — Malaysia-wide`}
         />
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-3">
-        <ChartCard title="Employment status (working age)">
-          <PieChart
-            data={statusSlices}
-            nameKey="name"
-            valueKey="count"
-            height={260}
-            showLabel={false}
-          />
-          <RankedBars
-            className="mt-2"
-            items={statusSlices.map((s) => ({
-              label: s.name,
-              value: percentOf(s.count, agg.workingAge),
-            }))}
-            format={(v) => formatPercent(v)}
-            max={100}
-          />
-        </ChartCard>
-        <ChartCard
-          title="Employment rate by disability category"
-          className="lg:col-span-2"
-        >
-          <RankedBars
-            items={rateBars(agg.employmentByCategory)}
-            format={(v) => formatPercent(v)}
-            max={100}
-          />
-        </ChartCard>
-      </div>
-
       <div className="grid gap-4 lg:grid-cols-2">
-        <ChartCard title="Employment rate by age group">
+        <ChartCard title="JKM allowance recipients per year">
+          <LineChart
+            data={recipients}
+            xKey="year"
+            series={[
+              { key: "workers", label: allowanceNames.workerAllowance },
+              { key: "unable", label: allowanceNames.unableToWork },
+              { key: "carers", label: allowanceNames.carers },
+            ]}
+            showLegend
+            height={300}
+          />
+        </ChartCard>
+        <ChartCard title="Amount paid per year (RM million)">
           <BarChart
-            data={agg.employmentByAgeBand}
-            xKey="name"
-            bars={[{ key: "rate", label: "Employment rate (%)" }]}
+            data={paid}
+            xKey="year"
+            bars={[
+              { key: "workers", label: allowanceNames.workerAllowance },
+              { key: "unable", label: allowanceNames.unableToWork },
+              { key: "carers", label: allowanceNames.carers },
+            ]}
             forceBars
-            height={260}
-          />
-        </ChartCard>
-        <ChartCard title="Employment rate by gender">
-          <RankedBars
-            items={rateBars(agg.employmentByGender)}
-            format={(v) => formatPercent(v)}
-            max={100}
-          />
-        </ChartCard>
-      </div>
-
-      <div className="grid gap-4 lg:grid-cols-2">
-        <ChartCard title="Occupation of employed OKU">
-          <RankedBars
-            items={agg.occupation.map((o) => ({
-              label: o.name,
-              value: o.count,
-            }))}
-          />
-        </ChartCard>
-        <ChartCard title="Employment rate by district">
-          <RankedBars
-            items={byDistrict.map((d) => ({
-              label: d.name,
-              value: d.rate,
-              caption: `${formatNumber(d.employed)} of ${formatNumber(d.workingAge)}`,
-            }))}
-            format={(v) => formatPercent(v)}
-            max={100}
+            showLegend
+            height={300}
           />
         </ChartCard>
       </div>
 
       <ChartCard
-        title={`OKU vs all working-age residents — employment rate by district (DOSM ${labour.meta.lfsYear})`}
-        action={
-          <span className="text-xs text-muted-foreground">
-            Selangor: OKU {formatPercent(selangorRate)} vs everyone{" "}
-            {formatPercent(populationRate)}
-          </span>
-        }
+        title={`Districts: registered OKU and the local job market (DOSM ${labour.meta.lfsYear})`}
       >
-        <BarChart
-          data={comparison}
-          xKey="district"
-          bars={[
-            { key: "population", label: "All working-age residents (%)" },
-            { key: "oku", label: "Registered OKU (%)" },
-          ]}
-          forceBars
-          showLegend
-          height={300}
-        />
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>District</TableHead>
+              <TableHead className="text-right">Registered OKU</TableHead>
+              <TableHead className="text-right">
+                OKU per 1,000 working-age residents
+              </TableHead>
+              <TableHead className="text-right">Employment rate</TableHead>
+              <TableHead className="text-right">Unemployment rate</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {context.map((d) => (
+              <TableRow key={d.district}>
+                <TableCell className="font-medium">{d.district}</TableCell>
+                <TableCell className="text-right tabular-nums">
+                  {formatNumber(d.oku)}
+                </TableCell>
+                <TableCell className="text-right tabular-nums">
+                  {d.okuPer1000.toFixed(1)}
+                </TableCell>
+                <TableCell className="text-right tabular-nums">
+                  {formatPercent(d.employmentRate)}
+                </TableCell>
+                <TableCell className="text-right tabular-nums">
+                  {formatPercent(d.unemploymentRate)}
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
         <p className="mt-3 text-xs text-muted-foreground">
-          Widest gap: {comparison[0]?.district} ({comparison[0]?.gap} pts). DOSM
+          Employment rates are for all residents aged 15–64, not OKU only. DOSM
           reports Petaling Jaya, Subang Jaya and Shah Alam together as Petaling.
-          Selangor median formal-sector wage: RM{" "}
-          {formatNumber(labour.selangorMedianWage)} ({labour.meta.wagesMonth}).
+          OKU counts cover all ages ({policy.period}). Selangor median
+          formal-sector wage: RM {formatNumber(labour.selangorMedianWage)} (
+          {labour.meta.wagesMonth}).
         </p>
       </ChartCard>
 
       <SourceNote>
-        {overview.meta.source}. Population figures: {labour.meta.source} (
-        {labour.meta.license}), employment rate computed as employed ÷
-        working-age (15–64) population. Registry and survey differ in method, so
-        treat the gap as indicative. Employed = private sector, government or
-        self-employed. Occupation groups follow the JKM form (MASCO major groups
-        and civil-service schemes).
+        {meta.jkmSource}. {allowanceNames.workerAllowance} is paid to working
+        OKU who apply and qualify, so it counts some — not all — working OKU.
+        Government and private-sector shares are national figures quoted in{" "}
+        {meta.policySource}; about {national.workingAgeShare}% of registered OKU
+        in Malaysia are of working age. Labour data: {labour.meta.source} (
+        {labour.meta.license}). No public source gives an OKU employment rate
+        for Selangor.
       </SourceNote>
     </div>
   );

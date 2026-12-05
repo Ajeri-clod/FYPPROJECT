@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { compareWithPopulation, type DosmLabour } from "./compare";
+import { type DosmLabour, districtContext } from "./compare";
+
+const district = (name: string, workingAgeThousands: number, rate: number) => ({
+  name,
+  workingAgeThousands,
+  employedThousands: 1,
+  employmentRate: rate,
+  unemploymentRate: 2,
+  participationRate: 80,
+});
 
 const dosm = {
   meta: {
@@ -10,57 +19,29 @@ const dosm = {
     downloadedOn: "",
   },
   districts: [
-    {
-      name: "Petaling",
-      workingAgeThousands: 1,
-      employedThousands: 1,
-      employmentRate: 78,
-      unemploymentRate: 2,
-      participationRate: 80,
-    },
-    {
-      name: "Klang",
-      workingAgeThousands: 1,
-      employedThousands: 1,
-      employmentRate: 78.2,
-      unemploymentRate: 2,
-      participationRate: 80,
-    },
-    {
-      name: "Sepang",
-      workingAgeThousands: 1,
-      employedThousands: 1,
-      employmentRate: 75,
-      unemploymentRate: 2,
-      participationRate: 80,
-    },
+    district("Petaling", 1000, 78),
+    district("Klang", 500, 78.2),
+    district("Sepang", 100, 75),
   ],
   selangorMedianWage: 3245,
   wageTrend: [],
 } satisfies DosmLabour;
 
-const d = (name: string, workingAge: number, employed: number) => ({
-  name,
-  total: 0,
-  workingAge,
-  employed,
-  rate: 0,
-});
-
-describe("compareWithPopulation", () => {
-  it("merges the three Petaling offices and sorts by widest gap", () => {
-    const rows = compareWithPopulation(
+describe("districtContext", () => {
+  it("merges the three Petaling offices and sorts by OKU per 1,000 residents", () => {
+    const rows = districtContext(
       [
-        d("Petaling Jaya", 100, 20),
-        d("Subang Jaya", 100, 30),
-        d("Shah Alam", 200, 10),
-        d("Klang", 100, 40),
+        { name: "Petaling Jaya", count: 10_000 },
+        { name: "Subang Jaya", count: 5_000 },
+        { name: "Shah Alam", count: 5_000 },
+        { name: "Klang", count: 15_000 },
       ],
       dosm,
     );
-    expect(rows).toEqual([
-      { district: "Petaling", oku: 15, population: 78, gap: 63 },
-      { district: "Klang", oku: 40, population: 78.2, gap: 38.2 },
-    ]); // Sepang has no OKU data here, so it is left out
+    expect(rows.map((r) => [r.district, r.oku, r.okuPer1000])).toEqual([
+      ["Klang", 15_000, 30],
+      ["Petaling", 20_000, 20],
+    ]); // Sepang has no OKU count here, so it is left out
+    expect(rows[0].employmentRate).toBe(78.2);
   });
 });

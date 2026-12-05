@@ -9,10 +9,9 @@ proposal:
 
 | Module | Route | Data |
 | --- | --- | --- |
-| Overview | `/` | JKM registry (real, aggregated) |
-| OKU Profiles | `/profiles?district=` | JKM registry (real, aggregated) |
-| Employment Statistics | `/employment?district=` | JKM registry (real, aggregated) + DOSM labour force |
-| OKU Job Placements | `/placements?year=&programme=` | PERKESO placement statistics (real, aggregated) |
+| Overview | `/` | JKM annual reports + Selangor OKU Policy (public) |
+| OKU Profiles | `/profiles?year=` | JKM annual reports + Selangor OKU Policy (public) |
+| Employment Statistics | `/employment?year=` | JKM allowance data (public) + DOSM labour force |
 | Labour Market Insights | `/labour-market` | Job postings (sample) |
 | Job Postings (CRUD) | `/jobs` | Job postings (sample) |
 | Job Recommendations | `/recommendations?candidate=` | TF-IDF + cosine similarity over postings |
@@ -45,44 +44,30 @@ data lives in memory (set `DATABASE_URL` to switch to Postgres).
 
 ## Data
 
-### JKM OKU registry → `src/data/oku-stats.json`
+### Public OKU statistics → `src/data/oku-public.json`
 
-The raw spreadsheet holds personal data (registration numbers, addresses, dates
-of birth), so it is **never committed** (`*.xlsx` is git-ignored). Instead,
-`scripts/build_oku_stats.py` turns it into anonymised counts:
+All OKU figures come from **published** sources, transcribed by hand:
 
-```bash
-python3 scripts/build_oku_stats.py path/to/DATA_OKU_SEL_21-25_Combined.xlsx
-```
+- **JKM Laporan Statistik 2021–2025** — the Selangor row of Table 9.1
+  (registered, cumulative), 9.4 (active), 9.7 (not active), and Tables 1.13,
+  1.15 and 1.17 (Elaun Pekerja OKU, Bantuan OKU Tidak Berupaya Bekerja,
+  Bantuan Penjagaan OKU Terlantar). The 2021 report has no active split.
+- **Dasar OKU Negeri Selangor dan Pelan Tindakan 2026–2030** (MTOS), pp. 24–28
+  — registered OKU by district, urban/rural share, and the national OKU job
+  shares it quotes (UNDP 2024, DOSM 2022).
 
-Re-run it whenever JKM sends a newer extract. It translates the Malay labels
-(e.g. `PEMBELAJARAN` → Learning, `PEKERJA SWASTA` → Private sector) and computes
-employment rates for working-age OKU (15–64; employed = private sector,
-government or self-employed).
+`src/features/oku-stats/data.test.ts` checks that every table adds up (male +
+female = total, categories = total, active + not active = registered, districts
+= policy total). To add a new year, append it to `years` and run `bun run test`.
 
-### PERKESO OKU job placements → `src/data/perkeso-placements.json`
-
-Aggregate statistics from a PERKESO data request (via UPEN Selangor): OKU
-placed into jobs in Selangor, 2021–2025. They are split by programme
-(MYFutureJobs, Disability Management) and broken down by sector, job type
-(MASCO) and salary band, plus OKU career-fair attendance. They drive the
-**OKU Job Placements** page. The file has counts only, so the JSON is
-committed; the original spreadsheet is git-ignored. Rebuild with:
-
-```bash
-python3 scripts/build_perkeso_stats.py path/to/STATISTICS_REQUEST_UPEN_SELANGOR_OKU_DM_AARON_1.xlsx
-```
-
-The request also asked for the labour force participation rate, district of
-placement, 12-month retention and number of employers hiring OKU. PERKESO left
-those blank, so they are worth a follow-up request.
+The public sources do not give Selangor OKU by age, ethnicity, occupation or
+employment status, so the dashboard does not show those.
 
 ### DOSM labour-force statistics → `src/data/dosm-labour.json`
 
 Official figures from the data.gov.my open-data API (no scraping, no key):
 the Labour Force Survey by district, and Selangor's median formal-sector wage.
-Employment Statistics uses them to compare OKU employment with all working-age
-residents of each district. Refresh after DOSM's yearly update (next due 31 Dec
+Employment Statistics shows them next to each district's registered OKU count. Refresh after DOSM's yearly update (next due 31 Dec
 2026):
 
 ```bash

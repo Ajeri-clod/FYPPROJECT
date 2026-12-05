@@ -18,7 +18,6 @@ const PAGES = [
   "/",
   "/profiles",
   "/employment",
-  "/placements",
   "/labour-market",
   "/jobs",
   "/recommendations",

@@ -1,4 +1,4 @@
-import type { DistrictSummary } from "./types";
+import type { NamedCount } from "./types";
 
 /** Shape of src/data/dosm-labour.json (scripts/build_labour_stats.py). */
 export interface DosmLabour {
@@ -21,43 +21,48 @@ export interface DosmLabour {
   wageTrend: { name: string; median: number }[];
 }
 
-/** JKM offices that DOSM reports together as the Petaling district. */
+/** JKM districts that DOSM reports together as the Petaling district. */
 export const PETALING_OFFICES = ["Petaling Jaya", "Subang Jaya", "Shah Alam"];
 
-export interface EmploymentComparison {
+export interface DistrictContext {
   district: string;
-  /** Employed ÷ working-age registered OKU, %. */
+  /** Registered OKU (all ages), Selangor OKU Policy. */
   oku: number;
-  /** Employed ÷ working-age population (DOSM LFS), %. */
-  population: number;
-  /** population − oku, percentage points. */
-  gap: number;
+  /** Working-age (15–64) residents, thousands (DOSM LFS). */
+  workingAgeThousands: number;
+  /** Registered OKU per 1,000 working-age residents. */
+  okuPer1000: number;
+  /** Employment rate of all working-age residents, % (DOSM LFS). */
+  employmentRate: number;
+  unemploymentRate: number;
 }
 
-/** OKU vs whole-population employment rate for each DOSM district, widest gap first. */
-export function compareWithPopulation(
-  okuDistricts: DistrictSummary[],
+/**
+ * Pairs each DOSM district with its registered OKU count, merging the three
+ * Petaling offices. Sorted by OKU per 1,000 working-age residents, highest
+ * first. Districts missing from either source are left out.
+ */
+export function districtContext(
+  okuDistricts: NamedCount[],
   dosm: DosmLabour,
-): EmploymentComparison[] {
-  const oku = new Map<string, { workingAge: number; employed: number }>();
+): DistrictContext[] {
+  const oku = new Map<string, number>();
   for (const d of okuDistricts) {
     const key = PETALING_OFFICES.includes(d.name) ? "Petaling" : d.name;
-    const acc = oku.get(key) ?? { workingAge: 0, employed: 0 };
-    acc.workingAge += d.workingAge;
-    acc.employed += d.employed;
-    oku.set(key, acc);
+    oku.set(key, (oku.get(key) ?? 0) + d.count);
   }
   return dosm.districts
-    .filter((d) => oku.get(d.name)?.workingAge)
+    .filter((d) => oku.has(d.name) && d.workingAgeThousands > 0)
     .map((d) => {
-      const o = oku.get(d.name) as { workingAge: number; employed: number };
-      const okuRate = Math.round((o.employed / o.workingAge) * 1000) / 10;
+      const count = oku.get(d.name) as number;
       return {
         district: d.name,
-        oku: okuRate,
-        population: d.employmentRate,
-        gap: Math.round((d.employmentRate - okuRate) * 10) / 10,
+        oku: count,
+        workingAgeThousands: d.workingAgeThousands,
+        okuPer1000: Math.round((count / d.workingAgeThousands) * 10) / 10,
+        employmentRate: d.employmentRate,
+        unemploymentRate: d.unemploymentRate,
       };
     })
-    .sort((a, b) => b.gap - a.gap);
+    .sort((a, b) => b.okuPer1000 - a.okuPer1000);
 }
