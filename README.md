@@ -103,7 +103,7 @@ responsible-scraping safeguards. Postings can also be added through the
 `src/features/matching/tfidf.ts` implements Content-Based Filtering. It builds
 TF-IDF vectors (scikit-learn defaults: smooth idf, l2-normalised) and scores
 them with cosine similarity, `cos = (D1·D2)/(‖D1‖‖D2‖)`. It is
-fair by design: only skills, education and experience text is scored, never
+fair by design: only skills and education are scored, never
 disability category, gender, ethnicity or age. Unit tests are in
 `tfidf.test.ts` and `skill-gap.test.ts`.
 
