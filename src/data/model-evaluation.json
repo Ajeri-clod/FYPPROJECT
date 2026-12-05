@@ -1,10 +1,10 @@
 {
   "k": 5,
   "benchmark": "30 sample Selangor job postings (27 open) × 16 sample job-seekers",
-  "evaluatedOn": "2026-12-01",
-  "precisionAtK": 0.4375000000000001,
+  "evaluatedOn": "2026-12-05",
+  "precisionAtK": 0.4250000000000001,
   "bestPossiblePrecisionAtK": 0.4875000000000001,
-  "rPrecisionAtK": 0.9197916666666667,
+  "rPrecisionAtK": 0.8989583333333333,
   "hitRateAt1": 1,
   "meanReciprocalRank": 1,
   "randomPrecisionAtK": 0.0949074074074074,
@@ -18,7 +18,7 @@
   },
   "tiesOnRealPostings": {
     "postings": 159,
-    "tfidf": 1.4,
+    "tfidf": 1,
     "keyword": 7.9
   },
   "candidatesSkipped": []

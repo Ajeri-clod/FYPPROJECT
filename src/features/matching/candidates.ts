@@ -175,9 +175,11 @@ export const sampleCandidates: Candidate[] = [
   },
 ];
 
-/** The text vectorised for a candidate: skills + education + experience. */
-export function candidateText(
-  c: Pick<Candidate, "skills" | "education" | "experience">,
-) {
-  return `${c.skills}, ${c.education}, ${c.experience}`;
+/**
+ * The text vectorised for a candidate: skills + education. Free-text
+ * experience is shown to the user but left out of the score, so the match
+ * compares like with like (the job side is also skills + title).
+ */
+export function candidateText(c: Pick<Candidate, "skills" | "education">) {
+  return `${c.skills}, ${c.education}`;
 }

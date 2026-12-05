@@ -14,9 +14,9 @@ Standard: WCAG 2.1 Level A and AA, plus axe best-practice rules. Pages: 11, each
 | light | `/employment` | 39 | none |
 | light | `/labour-market` | 36 | none |
 | light | `/jobs` | 42 | none |
-| light | `/recommendations` | 40 | none |
+| light | `/recommendations` | 41 | none |
 | light | `/keyword-matching` | 39 | none |
-| light | `/skill-gap` | 40 | none |
+| light | `/skill-gap` | 41 | none |
 | light | `/settings` | 37 | none |
 | dark | `/login` | 31 | none |
 | dark | `/register` | 32 | none |
@@ -25,9 +25,9 @@ Standard: WCAG 2.1 Level A and AA, plus axe best-practice rules. Pages: 11, each
 | dark | `/employment` | 39 | none |
 | dark | `/labour-market` | 36 | none |
 | dark | `/jobs` | 42 | none |
-| dark | `/recommendations` | 40 | none |
+| dark | `/recommendations` | 41 | none |
 | dark | `/keyword-matching` | 39 | none |
-| dark | `/skill-gap` | 40 | none |
+| dark | `/skill-gap` | 41 | none |
 | dark | `/settings` | 37 | none |
 
 Automated checks find roughly a third to a half of accessibility problems.

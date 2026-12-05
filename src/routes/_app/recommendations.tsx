@@ -14,7 +14,6 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
-import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import evaluation from "@/data/model-evaluation.json";
 import { allJobsQuery } from "@/features/jobs/queries";
@@ -27,15 +26,18 @@ import {
   candidateText,
   sampleCandidates,
 } from "@/features/matching/candidates";
+import { DistrictPicker } from "@/features/matching/DistrictPicker";
 import { jobText } from "@/features/matching/evaluation";
 import { JobMatchCard } from "@/features/matching/JobMatchCard";
+import { filterByDistricts } from "@/features/matching/location";
 import { candidateSkillGap } from "@/features/matching/skill-gap";
 import { rankBySimilarity } from "@/features/matching/tfidf";
 import { formatPercent } from "@/lib/oku-format";
 
 const searchSchema = z.object({
   candidate: z.string().optional().default(sampleCandidates[0].id),
-  nearby: z.boolean().optional().default(false),
+  // Districts the job-seeker can travel to; empty = anywhere in Selangor.
+  districts: z.array(z.string()).optional().default([]),
 });
 
 export const Route = createFileRoute("/_app/recommendations")({
@@ -47,7 +49,7 @@ export const Route = createFileRoute("/_app/recommendations")({
 const TOP_N = 8;
 
 function RecommendationsPage() {
-  const { candidate: candidateId, nearby } = Route.useSearch();
+  const { candidate: candidateId, districts } = Route.useSearch();
   const navigate = Route.useNavigate();
   const { data: jobs } = useSuspenseQuery(allJobsQuery());
   const [customSkills, setCustomSkills] = useState(
@@ -61,10 +63,9 @@ function RecommendationsPage() {
   const profileText = isCustom ? customSkills : candidateText(candidate);
 
   const ranked = useMemo(() => {
-    const pool = jobs.filter(
-      (j) =>
-        j.status === "open" &&
-        (!nearby || isCustom || j.district === candidate.district),
+    const pool = filterByDistricts(
+      jobs.filter((j) => j.status === "open"),
+      districts,
     );
     return rankBySimilarity(
       profileText,
@@ -76,7 +77,7 @@ function RecommendationsPage() {
     )
       .filter((r) => r.score > 0)
       .slice(0, TOP_N);
-  }, [jobs, profileText, nearby, isCustom, candidate.district]);
+  }, [jobs, profileText, districts]);
 
   return (
     <div className="flex flex-col gap-6">
@@ -134,26 +135,25 @@ function RecommendationsPage() {
               ))}
             </div>
 
-            {!isCustom ? (
-              <div className="flex items-center gap-2">
-                <Switch
-                  id="nearby"
-                  aria-label={`Only jobs in ${candidate.district}`}
-                  checked={nearby}
-                  onCheckedChange={(checked) =>
-                    navigate({ search: (s) => ({ ...s, nearby: checked }) })
-                  }
-                />
-                <Label htmlFor="nearby">
-                  Only jobs in {candidate.district}
-                </Label>
-              </div>
-            ) : null}
+            <div className="border-t pt-3">
+              <DistrictPicker
+                value={districts}
+                homeDistrict={isCustom ? undefined : candidate.district}
+                onChange={(d) =>
+                  navigate({ search: (s) => ({ ...s, districts: d }) })
+                }
+              />
+              <p className="mt-2 text-xs text-muted-foreground">
+                The job-seeker chooses — the system does not assume. Transport
+                to work is a reported barrier for OKU (ISM 2019; Ta &amp; Leng
+                2013), and MYFutureJobs also matches jobs by proximity.
+              </p>
+            </div>
 
             <p className="flex items-start gap-1.5 border-t pt-3 text-xs text-muted-foreground">
               <ShieldCheckIcon size={14} className="mt-px shrink-0" />
-              Fair by design: only skills, education and experience are scored.
-              Disability category, gender, ethnicity and age are never used.
+              Fair by design: only skills and education are scored. Disability
+              category, gender, ethnicity and age are never used.
             </p>
 
             <div className="flex flex-col gap-2 border-t pt-3">
@@ -190,7 +190,7 @@ function RecommendationsPage() {
 
         {/* Re-keyed per search so a new job-seeker's results cascade in. */}
         <div
-          key={`${isCustom ? "custom" : candidate.id}-${nearby}`}
+          key={`${isCustom ? "custom" : candidate.id}-${districts.join("|")}`}
           data-stagger
           className="flex flex-col gap-3 lg:col-span-2"
         >
@@ -198,7 +198,7 @@ function RecommendationsPage() {
             <Card>
               <CardContent className="py-10 text-center text-sm text-muted-foreground">
                 No open postings share skills with this profile
-                {nearby ? ` in ${candidate.district}` : ""}.
+                {districts.length ? " in the chosen districts" : ""}.
               </CardContent>
             </Card>
           ) : (
@@ -220,11 +220,13 @@ function RecommendationsPage() {
       </div>
 
       <SourceNote>
-        Match strength: Strong ≥ 40%, Fair 20–39%, Weak below 20% text match.
-        Content-Based Filtering: profile and job texts → TF-IDF vectors → cosine
-        similarity, ranked high to low. ✓ marks required skills the job-seeker
-        already has. Job-seeker profiles are synthetic samples until real
-        profiles are collected.
+        The big number is how many of the job's required skills the job-seeker
+        already has (✓). Jobs are ordered by similarity: the job-seeker's skills
+        and education versus the job's skills and title, as TF-IDF vectors
+        compared with cosine similarity. Similarity measures overlap in wording;
+        it is not a probability of being hired. Strong ≥ 40%, Fair 20–39%, Weak
+        below 20%. Training links come from official provider pages. Job-seeker
+        profiles are synthetic samples until real profiles are collected.
       </SourceNote>
     </div>
   );

@@ -3,6 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import type { Job } from "@/db/schema";
+import { TrainingSuggestions } from "@/features/training/TrainingSuggestions";
 import { formatSalaryRange } from "@/lib/oku-format";
 import {
   extraSharedWords,
@@ -75,15 +76,22 @@ export function JobMatchCard({
               <span>RM {formatSalaryRange(job.salaryMin, job.salaryMax)}</span>
             </p>
           </div>
-          <div className="w-28 shrink-0 text-right">
-            <p className="text-2xl font-semibold tabular-nums">{score}%</p>
-            <p className="text-xs text-muted-foreground">text match</p>
-            <StrengthBadge score={rawScore} className="mt-1" />
+          <div className="w-32 shrink-0 text-right">
+            <p className="text-2xl font-semibold tabular-nums">
+              {gap.matched.length}/{gap.matched.length + gap.missing.length}
+            </p>
+            <p className="text-xs text-muted-foreground">
+              required skills ({Math.round(gap.coverage)}%)
+            </p>
             <Progress
-              value={score}
-              aria-label={`Match score for ${job.title}`}
+              value={gap.coverage}
+              aria-label={`Required skills covered for ${job.title}`}
               className="mt-1"
             />
+            <p className="mt-2 text-xs text-muted-foreground tabular-nums">
+              Similarity {score}%
+            </p>
+            <StrengthBadge score={rawScore} className="mt-1" />
           </div>
         </div>
 
@@ -108,6 +116,7 @@ export function JobMatchCard({
           sharedTerms={sharedTerms}
           score={rawScore}
         />
+        <TrainingSuggestions missing={gap.missing} />
 
         {job.accommodations ? (
           <p className="text-xs text-muted-foreground">

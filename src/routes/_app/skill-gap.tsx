@@ -33,6 +33,8 @@ import {
   skillGapTable,
 } from "@/features/matching/skill-gap";
 import { rankBySimilarity } from "@/features/matching/tfidf";
+import { providersForSkill } from "@/features/training/providers";
+import { TrainingSuggestions } from "@/features/training/TrainingSuggestions";
 import { formatPercent } from "@/lib/oku-format";
 
 const searchSchema = z.object({
@@ -223,6 +225,15 @@ function SkillGapPage() {
               format={(v) => `${formatPercent(v, 0)} of jobs`}
               max={100}
             />
+          ) : null}
+          {personal.training.length ? (
+            <div className="mt-4">
+              <TrainingSuggestions
+                missing={personal.training.map((t) => t.skill)}
+                limit={4}
+                open
+              />
+            </div>
           ) : (
             <p className="text-sm text-muted-foreground">
               No gaps — this job-seeker already has every skill their top
@@ -231,6 +242,57 @@ function SkillGapPage() {
           )}
         </ChartCard>
       </div>
+
+      <ChartCard title="Where to train for the biggest shortages">
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Skill</TableHead>
+              <TableHead className="text-right">Gap (pts)</TableHead>
+              <TableHead>Training providers</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {shortages.slice(0, 10).map((g) => {
+              const providers = providersForSkill(g.skill);
+              return (
+                <TableRow key={g.skill}>
+                  <TableCell className="font-medium">{g.skill}</TableCell>
+                  <TableCell className="text-right tabular-nums">
+                    {Math.round(g.gap)}
+                  </TableCell>
+                  <TableCell className="whitespace-normal">
+                    {providers.length ? (
+                      <span className="flex flex-wrap gap-x-3 gap-y-1">
+                        {providers.map((p) => (
+                          <a
+                            key={p.id}
+                            href={p.url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="text-primary underline-offset-4 hover:underline"
+                          >
+                            {p.name} ↗
+                          </a>
+                        ))}
+                      </span>
+                    ) : (
+                      <span className="text-muted-foreground">
+                        No listed provider — ask PKMD or MYFutureJobs
+                      </span>
+                    )}
+                  </TableCell>
+                </TableRow>
+              );
+            })}
+          </TableBody>
+        </Table>
+        <p className="mt-3 text-xs text-muted-foreground">
+          Providers and courses come from official pages (MyGOV, JTM, MAB,
+          YANIS), checked Dec 2026. Entry rules differ by disability category
+          and age, so confirm with the provider.
+        </p>
+      </ChartCard>
 
       <SourceNote>
         Demand = share of open postings listing the skill. Supply = share of

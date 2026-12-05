@@ -154,7 +154,7 @@ function KeywordMatchingPage() {
                   render={
                     <Link
                       to="/recommendations"
-                      search={{ candidate: candidate.id, nearby: false }}
+                      search={{ candidate: candidate.id, districts: [] }}
                     />
                   }
                 >
@@ -366,7 +366,7 @@ function KeywordMatchingPage() {
         description, education and experience are ignored, so different wording
         (e.g. “MS Excel” and “Microsoft Excel”) never matches and many jobs end
         up with the same score. Job Recommendations uses TF-IDF weights and
-        cosine similarity over the full texts instead.
+        cosine similarity over skills, education and job titles instead.
       </SourceNote>
     </div>
   );

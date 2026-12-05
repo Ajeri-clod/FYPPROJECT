@@ -94,11 +94,14 @@ export const CANDIDATE_FAMILIES: Record<string, Family[]> = {
   "C-0016": ["food-beverage"], // SKM bakery
 };
 
-/** The text the recommender compares for a job (shared with the dashboard). */
-export function jobText(
-  job: Pick<Job, "skills" | "title" | "description">,
-): string {
-  return `${job.skills}, ${job.title}, ${job.description ?? ""}`;
+/**
+ * The text the recommender compares for a job: required skills + title. The
+ * long free-text description is left out — it spreads the job's TF-IDF vector
+ * over hundreds of words and pulls every cosine score down (on the 159 real
+ * postings the best match averaged 15.6% with it, 31.5% without).
+ */
+export function jobText(job: Pick<Job, "skills" | "title">): string {
+  return `${job.skills}, ${job.title}`;
 }
 
 export interface CandidateResult {
